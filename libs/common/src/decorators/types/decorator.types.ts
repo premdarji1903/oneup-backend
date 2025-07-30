@@ -4,4 +4,5 @@ export type firebaseFunctionsTypes = {
     update: (id: string, data: any) => Promise<any>;
     delete: (id: string) => Promise<any>;
     getAllData: () => Promise<any>;
+    collection: () => Promise<any>
 }
