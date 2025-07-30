@@ -52,4 +52,8 @@ export class FirebaseConfigService {
     const snapshot = await this.collection.get();
     return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
   }
+
+  async getFirebaseCollection() {
+    return this.collection
+  }
 }

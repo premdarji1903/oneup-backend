@@ -1,0 +1,8 @@
+export enum RoleEnum {
+    ADMIN = 90,
+    USER = 60
+}
+
+export enum collections {
+    USER = 'User'
+}

@@ -50,6 +50,14 @@ export const fireBaseFunction = async (defaultOptions: any): Promise<firebaseFun
                 catch (err) {
                     Logger.error("Error occured inside the getAllData function", err.message)
                 }
+            },
+            collection: async () => {
+                try {
+                    return await firebaseService.getFirebaseCollection()
+                }
+                catch (err) {
+                    Logger.error("Error occured inside the collection function", err.message)
+                }
             }
         }
 
