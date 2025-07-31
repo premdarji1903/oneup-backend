@@ -41,7 +41,8 @@ export class RegistrationCommandHandler
                 isOtpVerified: false,
                 password,
                 confirmPassword: password,
-                role: RoleEnum.USER
+                role: RoleEnum.USER,
+                username: rest?.username?.toLowerCase()
             }
             const savedUserData = await userCollection.create({ ...finalPayload })
             // generate otp 
