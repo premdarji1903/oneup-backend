@@ -4,5 +4,6 @@ export enum RoleEnum {
 }
 
 export enum collections {
-    USER = 'User'
+    USER = 'User',
+    OTP = 'OTP'
 }
