@@ -3,6 +3,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { CommonModule, CommonService } from '@oneup/common';
 import { RegistrationModule } from './registration/registration.module';
+import { OtpVerifyModule } from './otp-verify/otp-verify.module';
 
 @Module({
   controllers: [AppController],
@@ -14,7 +15,7 @@ export class AppModule {
   static async forRootAsync(): Promise<DynamicModule> {
     return {
       module: RootAppModule,
-      imports: [CommonModule.forRootAsync(), RegistrationModule.forRootAsync()],
+      imports: [CommonModule.forRootAsync(), RegistrationModule.forRootAsync(), OtpVerifyModule.forRootAsync()],
       providers: [CommonService]
     }
   }

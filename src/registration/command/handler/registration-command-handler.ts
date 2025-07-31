@@ -48,17 +48,6 @@ export class RegistrationCommandHandler
             const otp: number = Math.floor(100000 + Math.random() * 900000);
             // save and send otp to the user
             await this.sendEmailToUser({ otp, email: finalPayload?.email, name: finalPayload?.name, id: savedUserData?.id })
-            // get otp
-            // const otpCollection: firebaseFunctionsTypes = await this.fb({
-            //     collectionName: collections.OTP
-            // })
-            // const validDocs = await otpCollection.collection()
-            // const otp = await validDocs.where('expiresAt', '>', new Date())
-            //     .get()
-            // console.log("data", otp?.docs.map(doc => ({
-            //     id: doc.id,
-            //     ...doc.data(),
-            // })))
             return {
                 errors: [],
                 status: HttpStatus.CREATED,
@@ -90,7 +79,7 @@ export class RegistrationCommandHandler
                 otp,
                 email,
                 name,
-                id,
+                userId: id,
                 expiresAt: dayjs().add(10, 'minute').toDate(), // returns JS Date object
             };
             await userCollection.create({ ...data }).catch((err: any) => {
