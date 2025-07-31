@@ -2,9 +2,13 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import * as admin from 'firebase-admin'
 import { FirebaseConfigService } from './firebase-config/firebase-config.service';
+import { EmailConfigurationService } from './email-configuration/email-configuration.service';
+
 @Injectable()
 export class CommonService {
-    constructor(private readonly configService?: ConfigService, private readonly firebaseConfig?: FirebaseConfigService) { }
+    constructor(private readonly configService?: ConfigService,
+        private readonly firebaseConfig?: FirebaseConfigService,
+        private readonly emailService?: EmailConfigurationService) { }
     getFireBaseConfig() {
         const firebaseConfig = {
             credential: admin.credential.cert({
@@ -17,5 +21,8 @@ export class CommonService {
     }
     getFireBaseConfigService(): typeof this.firebaseConfig {
         return this.firebaseConfig
+    }
+    getEmailService(): typeof this.emailService {
+        return this.emailService
     }
 }
