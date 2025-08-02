@@ -4,11 +4,12 @@ import { OtpVerifyController } from './otp-verify.controller';
 import { CommonModule, CommonService } from '@oneup/common';
 import { commandHandler } from './command/handler';
 import { CqrsModule } from '@nestjs/cqrs';
+import { SendPalyerIdToEmail } from './send-player-id.service';
 
 @Module({
   imports: [CqrsModule],
   controllers: [OtpVerifyController],
-  providers: [OtpVerifyService, ...commandHandler],
+  providers: [OtpVerifyService, ...commandHandler, SendPalyerIdToEmail],
 })
 export class RootOtpVerifyModule { }
 

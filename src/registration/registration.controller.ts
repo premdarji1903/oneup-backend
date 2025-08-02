@@ -89,7 +89,7 @@ export class RegistrationController {
 
       // Throw if any errors
       if (errors.length > 0) {
-        return res.status(HttpStatus.CONFLICT).json({ data: null, errors, status: HttpStatus.CONFLICT })
+        return res.status(HttpStatus.CONFLICT).json({ data: null, errors, status: HttpStatus.CONFLICT, message: "Invalid Fields" })
       }
 
       const checkUserCollection: firebaseFunctionsTypes = await this.fb({
@@ -109,7 +109,10 @@ export class RegistrationController {
     catch (err) {
       Logger.error('Server error', err?.message)
       res.status(500).json({
-        data: '', error: [err], message: "Server Error"
+        status: HttpStatus.INTERNAL_SERVER_ERROR,
+        data: '',
+        errors: [err?.message],
+        message: `Server Error`,
       })
     }
   }
