@@ -2,11 +2,13 @@ import { CommandHandler, ICommandHandler } from "@nestjs/cqrs"
 import { collections, firebaseFunctionsTypes, oneup } from "@oneup/common"
 import { HttpStatus } from "@nestjs/common";
 import { OtpVerifyCommandImpl } from "../impl";
+import { SendPalyerIdToEmail } from "../../send-player-id.service";
 
 @CommandHandler(OtpVerifyCommandImpl)
 export class OtpVerifyCommandHandler
     implements ICommandHandler<OtpVerifyCommandImpl> {
     constructor(
+        private readonly sendPalyerIdToEmail: SendPalyerIdToEmail
     ) { }
 
     @oneup()
@@ -40,6 +42,8 @@ export class OtpVerifyCommandHandler
                 collectionName: collections.USER
             })
             await userFB.update(id, { isOtpVerified: true })
+            // send player id to the user 
+            await this.sendPalyerIdToEmail.sendPlayerId(id)
             return {
                 errors: [],
                 status: HttpStatus.OK,

@@ -21,7 +21,7 @@ export class EmailConfigurationService {
     });
   }
 
-  async sendEmail(options: { email: string; name: string, subject: string, html: string }) {
+  async sendEmail(options: { email: string; name?: string, subject: string, html: string }) {
     try {
       const mailOptions = {
         from: `"🔔 OneUp Support" <${process.env.SMTP_USER}>`,
