@@ -1,11 +1,15 @@
 import { Controller, Get, HttpStatus, Logger, Param, Res } from '@nestjs/common';
 import { GetUserByIdService } from './get-user-by-id.service';
 import { Response } from 'express';
+import { Role, RoleEnum } from '@oneup/common';
 
 @Controller('get-user-by-id')
 export class GetUserByIdController {
   constructor(private readonly getUserByIdService: GetUserByIdService) { }
 
+  @Role({
+    allow: [RoleEnum.ADMIN]
+  })
   @Get(':id')
   async getUserById(@Param('id') id: string, @Res() res: Response) {
     try {
