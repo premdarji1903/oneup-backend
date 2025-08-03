@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import * as admin from 'firebase-admin'
 import { FirebaseConfigService } from './firebase-config/firebase-config.service';
 import { EmailConfigurationService } from './email-configuration/email-configuration.service';
+import { randomBytes } from 'crypto';
 
 @Injectable()
 export class CommonService {
@@ -24,5 +25,10 @@ export class CommonService {
     }
     getEmailService(): typeof this.emailService {
         return this.emailService
+    }
+
+    generateUID(length: number): string {
+        const bytes = Math.ceil(length / 2);
+        return randomBytes(bytes).toString('hex').slice(0, length);
     }
 }
