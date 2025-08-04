@@ -8,6 +8,7 @@ import { LoginModule } from './login/login.module';
 import { GetSessionByIdModule } from './get-session-by-id/get-session-by-id.module';
 import { UpdateUserModule } from './update-user/update-user.module';
 import { GetUserByIdModule } from './get-user-by-id/get-user-by-id.module';
+import { UserListModule } from './user-list/user-list.module';
 
 @Module({
   controllers: [AppController],
@@ -21,7 +22,7 @@ export class AppModule {
       module: RootAppModule,
       imports: [CommonModule.forRootAsync(), RegistrationModule.forRootAsync(),
       OtpVerifyModule.forRootAsync(), LoginModule.forRootAsync(), GetSessionByIdModule.forRootAsync(),
-      UpdateUserModule.forRootAsync(), GetUserByIdModule.forRootAsync()],
+      UpdateUserModule.forRootAsync(), GetUserByIdModule.forRootAsync(), UserListModule.forRootAsync()],
       providers: [CommonService]
     }
   }
