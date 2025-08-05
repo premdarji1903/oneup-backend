@@ -54,7 +54,7 @@ export class SendPalyerIdToEmail {
             })
             const userCollection = await userFB.collection()
             // Check if this playerId already exists in Firestore
-            const snapshot = await userCollection.where('playerId', '==', playerId).get();
+            const snapshot = await userCollection.where('playerId', '==', playerId).where("isDeleted", "==", false).get();
             if (snapshot.empty) {
                 exists = false;
             } else {
