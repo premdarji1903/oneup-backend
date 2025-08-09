@@ -25,8 +25,28 @@ export class UpdateUserController {
 
     try {
       const errors: string[] = [];
+
+      // trim the values
+
+      if (payload?.address) {
+        payload.address = payload?.address?.trimStart()
+      }
+
+      if (payload?.dob) {
+        payload.dob = payload?.dob?.trim()
+      }
+
+      if (payload?.email) {
+        payload.email = payload?.email?.trim()
+      }
+      // remove space from starting 
+
+      if (payload?.name) {
+        payload.name = payload?.name?.trimStart()
+      }
+
       // Validate name
-      if (payload?.name && typeof payload?.name !== 'string' || payload?.name.length < 2) {
+      if (payload?.name && typeof payload?.name !== 'string' || payload?.name?.length < 2) {
         errors.push('Name must be at least 2 characters');
       }
 
@@ -49,13 +69,13 @@ export class UpdateUserController {
       if (
         payload?.email &&
         (typeof payload?.email !== 'string' ||
-          !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email))
+          !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload?.email))
       ) {
         errors.push('Email must be a valid email address');
       }
 
       // Throw if any errors
-      if (errors.length > 0) {
+      if (errors?.length > 0) {
         return res.status(HttpStatus.CONFLICT).json({ data: null, errors, status: HttpStatus.CONFLICT, message: "Invalid Fields" })
       }
 
