@@ -35,6 +35,8 @@ export class RegistrationCommandHandler
             const finalPayload: createUserPayload = {
                 ...rest,
                 isDeleted: false,
+                // TODO update this based on the payload
+                isPaid: "false",
                 createdAt: new Date(),
                 updatedAt: new Date(),
                 playerId: '',

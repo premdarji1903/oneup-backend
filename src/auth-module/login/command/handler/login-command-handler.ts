@@ -25,7 +25,6 @@ export class LoginCommandHandler
             const userCollection = await userfb.collection()
             let getUserDetailsByPlayerId = await userCollection.where('playerId', '==', playerId?.toUpperCase()).where('isOtpVerified', '==', true).where("isDeleted", "==", false).get();
             getUserDetailsByPlayerId = getUserDetailsByPlayerId?.docs[0]
-            console.log("getUserDetailsByPlayerId", getUserDetailsByPlayerId?.id)
 
             const userDetails = getUserDetailsByPlayerId ? { userId: getUserDetailsByPlayerId?.id, ...getUserDetailsByPlayerId.data() } : null;
             if (!userDetails) {

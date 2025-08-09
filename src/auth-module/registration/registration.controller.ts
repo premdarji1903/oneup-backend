@@ -35,6 +35,17 @@ export class RegistrationController {
     @Body(convertToDTO(CreateUserDto)) payload: CreateUserDto,) {
     try {
       const errors: string[] = [];
+      // trim the values
+      payload.username=payload?.username?.trim()
+      payload.email=payload?.email?.trim()
+      payload.dob=payload?.dob?.trim()
+      payload.password=payload?.password?.trim()
+      payload.confirmPassword=payload?.confirmPassword?.trim()
+
+      // remove space from starting 
+      payload.address=payload?.address?.trimStart()
+      payload.name=payload?.name?.trimStart()
+
       // Validate name
       if (typeof payload.name !== 'string' || payload.name.length < 2) {
         errors.push('Name must be at least 2 characters');

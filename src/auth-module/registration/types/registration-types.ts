@@ -8,10 +8,10 @@ export type createUserPayload = {
     password: string;
     confirmPassword?: string;
     isDeleted?: boolean;
-    isPaid?: boolean;
+    isPaid?: string;
     isOtpVerified?: boolean;
     playerId?: string;
     createdAt?: Date;
     updatedAt?: Date;
-    role?:number;
+    role?: number;
 }
