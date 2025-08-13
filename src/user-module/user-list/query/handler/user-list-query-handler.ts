@@ -56,6 +56,7 @@ export class UserListQueryHandler
             const baseQuery = userCollection
                 .where('isDeleted', '==', false)
                 .where('isOtpVerified', '==', true)
+                .where('role', '==', 60)
                 .orderBy('createdAt');
 
             // If search is empty, use offset + limit directly

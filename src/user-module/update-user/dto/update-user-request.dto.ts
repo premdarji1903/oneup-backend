@@ -1,3 +1,4 @@
+import { Transform } from "class-transformer";
 import { IsDateString, IsNotEmpty, IsOptional, IsString, Length } from "class-validator";
 export class UpdateUserDTO {
 
@@ -11,6 +12,7 @@ export class UpdateUserDTO {
     name?: string;
 
     @IsOptional()
+    @Transform(({ value }) => typeof value === 'string' ? value.trim() : value)
     @IsDateString()
     dob?: string;
 
