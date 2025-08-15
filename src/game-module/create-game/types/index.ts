@@ -1,6 +1,6 @@
 export type createGameType = {
     name: string;
     description: string;
-    status: string;
+    status: boolean;
     logo: Express.Multer.File
 }

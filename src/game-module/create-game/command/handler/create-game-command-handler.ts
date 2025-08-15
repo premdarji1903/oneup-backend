@@ -36,7 +36,7 @@ export class CreateGameCommandHandler
                 ...rest,
                 name: payload?.name?.toLowerCase(),
                 isDeleted: false,
-                status: Boolean(rest?.status),
+                status: rest?.status,
                 createdAt: new Date(),
                 updatedAt: new Date()
             }

@@ -41,7 +41,7 @@ export class GetGameByIdQueryHandler
                 return {
                     data: undefined,
                     errors: [],
-                    status: HttpStatus.OK,
+                    status: HttpStatus.CONFLICT,
                     message: 'Game Not Found',
                 };
             }
