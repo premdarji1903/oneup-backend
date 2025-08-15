@@ -34,7 +34,7 @@ export class CreateGameController {
         ...payload,
         description: payload?.description?.trimStart(),
         name: payload?.name?.trimStart(),
-        status: payload?.status?.trimStart(),
+        status: payload?.status?.trim() === "true" ? true : false,
         logo
       }
       const response = await this.createGameService.createGameService(finalPayload)
