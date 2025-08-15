@@ -55,6 +55,7 @@ export class GameListQueryHandler
             const gameCollection = await gameFb?.collection()
             const baseQuery = gameCollection
                 .where('isDeleted', '==', false)
+                .where('status', '==', true)
                 .orderBy('createdAt');
 
             // If search is empty, use offset + limit directly
