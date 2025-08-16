@@ -1,0 +1,30 @@
+export type getEventByIdTypes = {
+    id: string
+}
+export type getEventByIdResponse = {
+    errors: string[],
+    status: number,
+    message: string,
+    data: EventDetails
+}
+
+export type EventDetails = {
+    id: string,
+    name: string,
+    description: string,
+    date: string,
+    games: gameDetails[],
+    eventtypes: EventTypeDetails[]
+}
+
+type gameDetails = {
+    name: string,
+    id: string,
+    description: string,
+    logo: string,
+    status: boolean
+}
+type EventTypeDetails = {
+    eventTypeName: string,
+    id: string,
+}

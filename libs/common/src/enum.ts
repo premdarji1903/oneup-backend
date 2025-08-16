@@ -8,5 +8,6 @@ export enum collections {
     OTP = 'OTP',
     SESSION = 'Session',
     GAME = 'Game',
-    EVENTTYPE='EventType'
+    EVENTTYPE = 'EventType',
+    EVENT = "Event"
 }
