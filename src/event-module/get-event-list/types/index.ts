@@ -1,0 +1,23 @@
+export type payloadType = {
+    page?: number;
+    perPage?: number,
+    search?: string
+}
+
+export type EventListResponse = {
+    errors: string[],
+    status: number,
+    message: string,
+    data: EventListTypes
+}
+
+export type EventListTypes = {
+    count: number;
+    EventDetails: EventDetails[]
+}
+export type EventDetails = {
+    id: string,
+    date: string,
+    description: string
+    name: string,
+}
