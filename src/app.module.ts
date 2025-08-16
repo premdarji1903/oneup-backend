@@ -5,6 +5,7 @@ import { CommonModule, CommonService } from '@oneup/common';
 import { AuthModule } from './auth-module/auth-module.module';
 import { UserModule } from './user-module/user-module.module';
 import { GameModule } from './game-module/game.module';
+import { EventModule } from './event-module/event-module.module';
 
 @Module({
   controllers: [AppController],
@@ -17,7 +18,7 @@ export class AppModule {
     return {
       module: RootAppModule,
       imports: [CommonModule.forRootAsync(), AuthModule.forRootAsync(),
-      UserModule.forRootAsync(), GameModule.forRootAsync()],
+      UserModule.forRootAsync(), GameModule.forRootAsync(), EventModule.forRootAsync()],
       providers: [CommonService]
     }
   }
