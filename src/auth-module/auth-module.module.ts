@@ -4,6 +4,7 @@ import { LoginModule } from './login/login.module';
 import { RegistrationModule } from './registration/registration.module';
 import { OtpVerifyModule } from './otp-verify/otp-verify.module';
 import { LogoutModule } from './logout/logout.module';
+import { VerifyTokenModule } from './verify-token/verify-token.module';
 
 @Module({})
 export class RootAuthModule { }
@@ -13,7 +14,8 @@ export class AuthModule {
     return {
       module: RootAuthModule,
       imports: [GetSessionByIdModule.forRootAsync(), LoginModule.forRootAsync(),
-      RegistrationModule.forRootAsync(), OtpVerifyModule.forRootAsync(), LogoutModule.forRootAsync()]
+      RegistrationModule.forRootAsync(), OtpVerifyModule.forRootAsync(),
+      LogoutModule.forRootAsync(), VerifyTokenModule.forRootAsync()]
     }
   }
 }
