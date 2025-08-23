@@ -74,7 +74,7 @@ export class GetEventStatusCountQueryHandler
             if (end < today) {
                 counts[statusEnum.COMPLETED]++;
             } else if (start > today) {
-                counts[statusEnum.ONGOING]++;
+                counts[statusEnum.UPCOMING]++;
             } else {
                 counts[statusEnum.ONGOING]++;
             }
