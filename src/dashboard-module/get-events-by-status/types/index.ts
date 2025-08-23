@@ -11,6 +11,7 @@ export type getEventStatusCountResponse = {
 }
 
 export type events = {
+    id: string,
     name: string,
     description: string
 }

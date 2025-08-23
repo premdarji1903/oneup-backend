@@ -34,7 +34,12 @@ export class GetEventsByStatusQueryHandler
             const eventCollection = await eventFb.collection()
 
             let result = await eventCollection?.where("eventTypes", "array-contains", eventTypeId).get()
-            result = result?.docs?.length ? result?.docs?.map(data => data?.data()) : []
+            result = result?.docs?.length ? result?.docs?.map((data) => {
+                return {
+                    id: data?.id,
+                    ...data?.data()
+                }
+            }) : []
 
             const finalResponse: events[] = this.getEventsByStatus(result, status)
 
@@ -78,6 +83,7 @@ export class GetEventsByStatusQueryHandler
         });
         return finalEvents?.map((evnt: any) => {
             return {
+                id: evnt?.id,
                 name: evnt?.name,
                 description: evnt?.description
             }

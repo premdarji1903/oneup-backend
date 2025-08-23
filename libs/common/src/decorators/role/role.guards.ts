@@ -70,6 +70,11 @@ export class RoleGuards implements CanActivate {
                     HttpStatus.CONFLICT
                 );
             }
+
+            if (session) {
+                request.user = session;
+            }
+
             return true;
         }
         catch (err) {

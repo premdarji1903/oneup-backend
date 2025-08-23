@@ -9,5 +9,6 @@ export enum collections {
     SESSION = 'Session',
     GAME = 'Game',
     EVENTTYPE = 'EventType',
-    EVENT = "Event"
+    EVENT = "Event",
+    EVENT_REGISTRATION = "EventRegistration"
 }
