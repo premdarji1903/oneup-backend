@@ -93,7 +93,8 @@ export class GetEventByIdQueryHandler
                 id,
                 name: eventData?.name ?? '',
                 description: eventData?.description ?? '',
-                date: eventData?.date ?? '',
+                startDate: eventData?.startDate ?? '',
+                endDate: eventData?.endDate ?? '',
                 games: gamesData,
                 eventtypes: eventTypesData
             }

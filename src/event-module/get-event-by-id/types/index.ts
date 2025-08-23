@@ -12,7 +12,8 @@ export type EventDetails = {
     id: string,
     name: string,
     description: string,
-    date: string,
+    startDate: string,
+    endDate: string,
     games: gameDetails[],
     eventtypes: EventTypeDetails[]
 }
