@@ -3,7 +3,8 @@ export type CreateEvent = {
     description: string
     eventTypes: string[]
     games: string[]
-    date: string;
+    startDate: string;
+    endDate: string;
 }
 
 export type CreateEventResponse = {

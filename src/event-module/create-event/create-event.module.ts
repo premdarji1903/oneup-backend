@@ -4,11 +4,12 @@ import { CreateEventController } from './create-event.controller';
 import { CommonModule, CommonService } from '@oneup/common';
 import { CqrsModule } from '@nestjs/cqrs';
 import { commandHandler } from './command/handler';
+import { SendEventNotificationService } from './send-event-notification/send-event-notification.service';
 
 @Module({
   imports:[CqrsModule],
   controllers: [CreateEventController],
-  providers: [CreateEventService,...commandHandler],
+  providers: [CreateEventService,...commandHandler, SendEventNotificationService],
 })
 export class RootCreateEventModule {}
 
