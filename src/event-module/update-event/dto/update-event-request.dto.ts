@@ -21,5 +21,10 @@ export class UpdateEventRequestDto {
     @IsOptional()
     @Transform(({ value }) => typeof value === 'string' ? value.trim() : value)
     @IsDateString()
-    date: string;
+    startDate: string;
+
+    @IsOptional()
+    @Transform(({ value }) => typeof value === 'string' ? value.trim() : value)
+    @IsDateString()
+    endDate: string;
 }
