@@ -3,12 +3,12 @@ import { collections, firebaseFunctionsTypes, oneup } from "@oneup/common"
 import { CreateEventCommandImpl } from "../impl"
 import { HttpStatus } from "@nestjs/common";
 import { CreateEventResponse } from "../../types";
+import { SendEventNotificationService } from "../../send-event-notification/send-event-notification.service";
 
 @CommandHandler(CreateEventCommandImpl)
 export class CreateEventCommandhandler
     implements ICommandHandler<CreateEventCommandImpl> {
-    constructor(
-    ) { }
+    constructor(private readonly sendEventNotificationService: SendEventNotificationService) { }
 
     @oneup()
     async fb({ ...options }: any): Promise<any> {
@@ -37,7 +37,8 @@ export class CreateEventCommandhandler
                 ...payload,
                 name: payload?.name?.toLowerCase(),
                 description: payload?.description?.trimStart()?.toLowerCase(),
-                date: payload?.date?.trim(),
+                startDate: payload?.startDate?.trim(),
+                endDate: payload?.endDate?.trim(),
                 isDeleted: false,
                 createdAt: new Date(),
                 updatedAt: new Date()
@@ -51,7 +52,7 @@ export class CreateEventCommandhandler
                     message: 'Event is not created',
                 };
             }
-
+            await this.sendEventNotificationService.sendEmailToUsers(finalPayload?.name, finalPayload.startDate, finalPayload?.endDate)
             return {
                 errors: [],
                 status: HttpStatus.CREATED,
