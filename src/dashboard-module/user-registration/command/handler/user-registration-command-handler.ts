@@ -29,8 +29,23 @@ export class UserRegistrationCommandhandler
             const eventRegistrationFB: firebaseFunctionsTypes = await this.fb({
                 collectionName: collections.EVENT_REGISTRATION
             })
+            // check if the event exist pr not
+            const eventFB: firebaseFunctionsTypes = await this.fb({
+                collectionName: collections.EVENT
+            })
+            const getEventDetails = await eventFB.get(eventId)
+
+            if (getEventDetails?.isDeleted) {
+                return {
+                    errors: [],
+                    status: HttpStatus.CONFLICT,
+                    message: "Event Is Deleted"
+                }
+            }
+
             const eventRegistrationCollection = await eventRegistrationFB.collection()
             const checkIsUserAlreadyRegistered = await eventRegistrationCollection.where('userId', '==', userDetails?.userId).where('eventId', '==', eventId).where('isDeleted', '==', false).get()
+
             if (checkIsUserAlreadyRegistered?.docs?.length) {
                 return {
                     errors: [],

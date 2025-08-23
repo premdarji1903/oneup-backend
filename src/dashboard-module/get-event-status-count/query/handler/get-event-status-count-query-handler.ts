@@ -33,7 +33,7 @@ export class GetEventStatusCountQueryHandler
 
             const eventCollection = await eventFb.collection()
 
-            let result = await eventCollection?.where("eventTypes", "array-contains", eventTypeId).get()
+            let result = await eventCollection?.where("eventTypes", "array-contains", eventTypeId).where('isDeleted', '==', false).get()
             result = result?.docs?.length ? result?.docs?.map(data => data?.data()) : []
             const finalResponse = this.getEventStatusCount(result)
 
