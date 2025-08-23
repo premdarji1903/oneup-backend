@@ -6,6 +6,7 @@ import { AuthModule } from './auth-module/auth-module.module';
 import { UserModule } from './user-module/user-module.module';
 import { GameModule } from './game-module/game.module';
 import { EventModule } from './event-module/event-module.module';
+import { DashboardModule } from './dashboard-module/dashboard-module.module';
 
 @Module({
   controllers: [AppController],
@@ -18,7 +19,8 @@ export class AppModule {
     return {
       module: RootAppModule,
       imports: [CommonModule.forRootAsync(), AuthModule.forRootAsync(),
-      UserModule.forRootAsync(), GameModule.forRootAsync(), EventModule.forRootAsync()],
+      UserModule.forRootAsync(), GameModule.forRootAsync(),
+      EventModule.forRootAsync(), DashboardModule.forRootAsync()],
       providers: [CommonService]
     }
   }
