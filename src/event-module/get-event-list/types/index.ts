@@ -17,7 +17,8 @@ export type EventListTypes = {
 }
 export type EventDetails = {
     id: string,
-    date: string,
+    startDate: string,
+    endDate: string,
     description: string
     name: string,
 }

@@ -72,7 +72,8 @@ export class EventListQueryHandler
                     return {
                         id: doc.id,
                         name: data?.name,
-                        date: data?.date,
+                        startDate: data?.startDate ?? '',
+                        endDate: data?.endDate ?? '',
                         description: data?.description,
                     };
                 });
@@ -91,7 +92,8 @@ export class EventListQueryHandler
                     return {
                         id: doc.id,
                         name: data?.name,
-                        date: data?.date,
+                        startDate: data?.startDate ?? '',
+                        endDate: data?.endDate ?? '',
                         description: data?.description,
                     };
                 })
@@ -105,7 +107,8 @@ export class EventListQueryHandler
                 .map(Event => ({
                     id: Event.id,
                     name: Event?.name,
-                    date: Event?.date,
+                    startDate: Event?.startDate ?? '',
+                    endDate: Event?.endDate ?? '',
                     description: Event?.description,
                 }));
 
