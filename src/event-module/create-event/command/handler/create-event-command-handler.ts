@@ -22,7 +22,7 @@ export class CreateEventCommandhandler
                 collectionName: collections.EVENT
             })
             const eventCollection = await eventFb.collection()
-            let isEventExistOrNot = await eventCollection.where("name", "==", payload?.name?.toLowerCase()).where("isDeleted", "==", false).get()
+            let isEventExistOrNot = await eventCollection.where("name", "==", command?.payload?.name).get()
             isEventExistOrNot = isEventExistOrNot?.docs[0]?.data()
             if (isEventExistOrNot) {
                 return {
@@ -35,8 +35,8 @@ export class CreateEventCommandhandler
 
             const finalPayload = {
                 ...payload,
-                name: payload?.name?.toLowerCase(),
-                description: payload?.description?.trimStart()?.toLowerCase(),
+                name: payload?.name,
+                description: payload?.description,
                 startDate: payload?.startDate?.trim(),
                 endDate: payload?.endDate?.trim(),
                 isDeleted: false,

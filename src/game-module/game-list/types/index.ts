@@ -1,4 +1,5 @@
 export type payloadType = {
+    type?: string;
     page?: number;
     perPage?: number,
     search?: string

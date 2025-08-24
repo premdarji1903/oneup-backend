@@ -29,7 +29,8 @@ export class GameListQueryHandler
             const finalResponse: GameListTypes = await this.getFilteredData({
                 search: query?.payload?.search,
                 perPage,
-                offset
+                offset,
+                type: query?.payload?.type
             })
             return {
                 data: finalResponse,
@@ -46,18 +47,31 @@ export class GameListQueryHandler
             };
         }
     }
-    async getFilteredData(query: any): Promise<GameListTypes> {
+    async getFilteredData(payload: any): Promise<GameListTypes> {
         try {
-            let finalResponse;
             const gameFb: firebaseFunctionsTypes = await this.fb({
                 collectionName: collections.GAME
             })
             const gameCollection = await gameFb?.collection()
-            const baseQuery = gameCollection
+            let query = gameCollection
                 .where('isDeleted', '==', false)
-                .where('status', '==', true)
                 .orderBy('createdAt');
 
+            if (payload?.type?.toLowerCase() === "event") {
+                query = gameCollection
+                    .where('isDeleted', '==', false)
+                    .where('status', '==', true)
+                    .orderBy('createdAt');
+            }
+            return this.getGameListing(query, payload)
+        }
+        catch (err) {
+            Logger.error('Error occured inside the filtred function', err?.message)
+        }
+    }
+    async getGameListing(baseQuery: any, query: any) {
+        try {
+            let finalResponse;
             // If search is empty, use offset + limit directly
             if (!query?.search) {
                 const getUserDetails = await baseQuery
@@ -118,7 +132,7 @@ export class GameListQueryHandler
             };
         }
         catch (err) {
-            Logger.error('Error occured inside the filtred function', err?.message)
+            Logger.error('Error occured inside the get game listing -->', err?.message)
         }
     }
 }
