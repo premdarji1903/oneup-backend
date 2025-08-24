@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { collections, firebaseFunctionsTypes, oneup } from '@oneup/common';
 import { HttpStatus } from '@nestjs/common';
@@ -22,7 +23,7 @@ export class CreateGameCommandHandler
       });
       const gameCollection = await gameFB.collection();
       let isGameExistOrNot = await gameCollection
-        .where('name', '==', payload?.name?.toLowerCase())
+        .where('name', '==', payload?.name)
         .where('isDeleted', '==', false)
         .get();
       isGameExistOrNot = isGameExistOrNot?.docs[0]?.data();
@@ -38,7 +39,7 @@ export class CreateGameCommandHandler
 
       payload = {
         ...rest,
-        name: payload?.name?.toLowerCase(),
+        name: payload?.name,
         isDeleted: false,
         status: rest?.status,
         createdAt: new Date(),

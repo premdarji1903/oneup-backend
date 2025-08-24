@@ -22,7 +22,7 @@ export class CreateEventTypeCommandhandler
       });
       const eventTypeCollection = await eventTypeFb.collection();
       let isEventTypeExistOrNot = await eventTypeCollection
-        .where('eventTypeName', '==', payload?.eventTypeName?.toLowerCase())
+        .where('eventTypeName', '==', payload?.eventTypeName)
         .where('isDeleted', '==', false)
         .get();
       isEventTypeExistOrNot = isEventTypeExistOrNot?.docs[0]?.data();
@@ -35,7 +35,7 @@ export class CreateEventTypeCommandhandler
       }
 
       const finalPayload = {
-        eventTypeName: payload?.eventTypeName?.toLowerCase(),
+        eventTypeName: payload?.eventTypeName,
         isDeleted: false,
         createdAt: new Date(),
         updatedAt: new Date(),

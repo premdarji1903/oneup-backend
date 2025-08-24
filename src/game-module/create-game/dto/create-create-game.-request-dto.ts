@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsString, Length } from 'class-validator';
+import { IsNotEmpty, IsString } from 'class-validator';
 
 export class CreateGameDto {
   @IsString()
@@ -6,7 +6,6 @@ export class CreateGameDto {
   name: string;
 
   @IsString()
-  @Length(5, 100)
   description: string;
 
   @IsNotEmpty()
