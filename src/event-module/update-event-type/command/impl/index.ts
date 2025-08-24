@@ -1,1 +1,1 @@
-export * from './update-event-type-command-impl'
+export * from './update-event-type-command-impl';

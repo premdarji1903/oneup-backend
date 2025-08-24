@@ -1,7 +1,7 @@
-import { IsOptional, IsString } from "class-validator";
+import { IsOptional, IsString } from 'class-validator';
 
 export class UpdateEventTypeRequestDto {
-    @IsString()
-    @IsOptional()
-    eventTypeName: string
+  @IsString()
+  @IsOptional()
+  eventTypeName: string;
 }

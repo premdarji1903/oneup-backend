@@ -1,1 +1,1 @@
-export * from './delete-game-command-impl'
+export * from './delete-game-command-impl';

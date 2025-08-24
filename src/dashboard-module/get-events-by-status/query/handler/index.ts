@@ -1,3 +1,3 @@
-import { GetEventsByStatusQueryHandler } from "./get-events-by-status-query-handler";
+import { GetEventsByStatusQueryHandler } from './get-events-by-status-query-handler';
 
-export const queryHandler = [GetEventsByStatusQueryHandler]
+export const queryHandler = [GetEventsByStatusQueryHandler];

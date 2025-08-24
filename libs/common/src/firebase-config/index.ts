@@ -1,1 +1,1 @@
-export * from './firebase-config.service'
+export * from './firebase-config.service';

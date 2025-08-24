@@ -1,15 +1,15 @@
 export type updateUserTypes = {
-    userId: string;
-    name?: string;
-    dob?: string;
-    address?: string;
-    email?: string;
-    idCard?: Express.Multer.File,
-    updatedAt: Date
-}
+  userId: string;
+  name?: string;
+  dob?: string;
+  address?: string;
+  email?: string;
+  idCard?: Express.Multer.File;
+  updatedAt: Date;
+};
 
 export type upateUserResponse = {
-    errors: string[],
-    status: number,
-    message: string,
-}
+  errors: string[];
+  status: number;
+  message: string;
+};

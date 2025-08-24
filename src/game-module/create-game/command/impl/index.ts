@@ -1,1 +1,1 @@
-export * from './create-game-command-impl'
+export * from './create-game-command-impl';

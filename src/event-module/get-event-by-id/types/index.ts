@@ -1,31 +1,31 @@
 export type getEventByIdTypes = {
-    id: string
-}
+  id: string;
+};
 export type getEventByIdResponse = {
-    errors: string[],
-    status: number,
-    message: string,
-    data: EventDetails
-}
+  errors: string[];
+  status: number;
+  message: string;
+  data: EventDetails;
+};
 
 export type EventDetails = {
-    id: string,
-    name: string,
-    description: string,
-    startDate: string,
-    endDate: string,
-    games: gameDetails[],
-    eventtypes: EventTypeDetails[]
-}
+  id: string;
+  name: string;
+  description: string;
+  startDate: string;
+  endDate: string;
+  games: gameDetails[];
+  eventtypes: EventTypeDetails[];
+};
 
 type gameDetails = {
-    name: string,
-    id: string,
-    description: string,
-    logo: string,
-    status: boolean
-}
+  name: string;
+  id: string;
+  description: string;
+  logo: string;
+  status: boolean;
+};
 type EventTypeDetails = {
-    eventTypeName: string,
-    id: string,
-}
+  eventTypeName: string;
+  id: string;
+};

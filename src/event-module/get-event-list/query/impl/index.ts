@@ -1,1 +1,1 @@
-export * from './event-list-query-impl'
+export * from './event-list-query-impl';

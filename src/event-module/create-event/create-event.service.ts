@@ -5,8 +5,10 @@ import { CreateEventCommandImpl } from './command/impl';
 
 @Injectable()
 export class CreateEventService {
-  constructor(private readonly commandBus: CommandBus) { }
+  constructor(private readonly commandBus: CommandBus) {}
   createEvent(createCreateEventDto: CreateEvent) {
-    return this.commandBus.execute(new CreateEventCommandImpl(createCreateEventDto))
+    return this.commandBus.execute(
+      new CreateEventCommandImpl(createCreateEventDto),
+    );
   }
 }

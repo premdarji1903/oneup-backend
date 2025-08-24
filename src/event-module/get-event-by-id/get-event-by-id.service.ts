@@ -5,8 +5,8 @@ import { GetEventByIdQueryImpl } from './query/impl';
 
 @Injectable()
 export class GetEventByIdService {
- constructor(private readonly querybus: QueryBus) { }
+  constructor(private readonly querybus: QueryBus) {}
   getEventbyid(payload: getEventByIdTypes) {
-    return this.querybus.execute(new GetEventByIdQueryImpl(payload))
+    return this.querybus.execute(new GetEventByIdQueryImpl(payload));
   }
 }

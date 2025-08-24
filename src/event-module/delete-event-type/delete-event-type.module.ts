@@ -10,14 +10,14 @@ import { commandHandler } from './command/handler';
   controllers: [DeleteEventTypeController],
   providers: [DeleteEventTypeService, ...commandHandler],
 })
-export class RootDeleteEventTypeModule { }
+export class RootDeleteEventTypeModule {}
 
 export class DeleteEventTypeModule {
   static async forRootAsync(): Promise<DynamicModule> {
     return {
       module: RootDeleteEventTypeModule,
       imports: [CommonModule.forRootAsync()],
-      providers: [CommonService]
-    }
+      providers: [CommonService],
+    };
   }
 }

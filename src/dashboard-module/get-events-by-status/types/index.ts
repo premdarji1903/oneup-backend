@@ -1,23 +1,23 @@
 export type getEventsbyStatusTypes = {
-    eventTypeId: string,
-    status: string
-}
+  eventTypeId: string;
+  status: string;
+};
 
 export type getEventStatusCountResponse = {
-    errors: string[],
-    status: number,
-    message: string,
-    data: events[] | []
-}
+  errors: string[];
+  status: number;
+  message: string;
+  data: events[] | [];
+};
 
 export type events = {
-    id: string,
-    name: string,
-    description: string
-}
+  id: string;
+  name: string;
+  description: string;
+};
 
 export enum statusEnum {
-    COMPLETED = "Completed",
-    ONGOING = "Ongoing",
-    UPCOMING = "Upcoming"
+  COMPLETED = 'Completed',
+  ONGOING = 'Ongoing',
+  UPCOMING = 'Upcoming',
 }

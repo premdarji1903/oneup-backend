@@ -10,14 +10,14 @@ import { CqrsModule } from '@nestjs/cqrs';
   controllers: [LogoutController],
   providers: [LogoutService, ...commandHandler],
 })
-export class RootLogoutModule { }
+export class RootLogoutModule {}
 
 export class LogoutModule {
   static async forRootAsync(): Promise<DynamicModule> {
     return {
       module: RootLogoutModule,
       imports: [CommonModule.forRootAsync()],
-      providers: [CommonService]
-    }
+      providers: [CommonService],
+    };
   }
 }

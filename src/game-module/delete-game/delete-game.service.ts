@@ -5,8 +5,8 @@ import { DeleteGameCommandImpl } from './command/impl';
 
 @Injectable()
 export class DeleteGameService {
-  constructor(private readonly commandBus: CommandBus) { }
+  constructor(private readonly commandBus: CommandBus) {}
   deleteGame(payload: DeleteGameRequest) {
-    return this.commandBus.execute(new DeleteGameCommandImpl(payload))
+    return this.commandBus.execute(new DeleteGameCommandImpl(payload));
   }
 }

@@ -5,8 +5,10 @@ import { UpdateEventTypeCommandImpl } from './command/impl';
 
 @Injectable()
 export class UpdateEventTypeService {
-  constructor(private readonly commandBus: CommandBus) { }
+  constructor(private readonly commandBus: CommandBus) {}
   update(updateUpdateEventTypeDto: updateEventTypes) {
-    return this.commandBus.execute(new UpdateEventTypeCommandImpl(updateUpdateEventTypeDto))
+    return this.commandBus.execute(
+      new UpdateEventTypeCommandImpl(updateUpdateEventTypeDto),
+    );
   }
 }

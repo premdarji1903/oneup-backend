@@ -5,8 +5,8 @@ import { DeleteUserCommandImpl } from './command/impl';
 
 @Injectable()
 export class DeleteUserService {
-  constructor(private readonly commandBus: CommandBus) { }
+  constructor(private readonly commandBus: CommandBus) {}
   deleteUser(payload: DeleteUserRequest) {
-    return this.commandBus.execute(new DeleteUserCommandImpl(payload))
+    return this.commandBus.execute(new DeleteUserCommandImpl(payload));
   }
 }

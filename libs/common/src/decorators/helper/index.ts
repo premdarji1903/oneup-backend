@@ -1,1 +1,1 @@
-export * from './firebaseFunctions'
+export * from './firebaseFunctions';

@@ -1,62 +1,89 @@
-import { Controller, Body, UseInterceptors, UploadedFile, Res, HttpStatus, Logger, Patch } from '@nestjs/common';
+import {
+  Controller,
+  Body,
+  UseInterceptors,
+  UploadedFile,
+  Res,
+  HttpStatus,
+  Logger,
+  Patch,
+} from '@nestjs/common';
 import { UpdateUserService } from './update-user.service';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { Response } from 'express';
-import { collections, convertToDTO, firebaseFunctionsTypes, oneup, Role, RoleEnum } from '@oneup/common';
+import {
+  collections,
+  convertToDTO,
+  firebaseFunctionsTypes,
+  oneup,
+  Role,
+  RoleEnum,
+} from '@oneup/common';
 import { UpdateUserDTO } from './dto/update-user-request.dto';
 import { updateUserTypes } from './types';
 
 @Controller('update-user')
 export class UpdateUserController {
-
   @oneup()
   async fb({ ...options }: any): Promise<any> {
-    return options.return(options)
+    return options.return(options);
   }
 
-  constructor(private readonly updateUserService: UpdateUserService) { }
+  constructor(private readonly updateUserService: UpdateUserService) {}
   @Role({
-    allow: [RoleEnum.ADMIN]
+    allow: [RoleEnum.ADMIN],
   })
   @UseInterceptors(FileInterceptor('idCard'))
   @Patch()
-  async create(@UploadedFile() idCard: Express.Multer.File,
-    @Res() res: Response, @Body(convertToDTO(UpdateUserDTO)) payload: UpdateUserDTO) {
-
+  async create(
+    @UploadedFile() idCard: Express.Multer.File,
+    @Res() res: Response,
+    @Body(convertToDTO(UpdateUserDTO)) payload: UpdateUserDTO,
+  ) {
     try {
       const errors: string[] = [];
 
       // trim the values
 
       if (payload?.address) {
-        payload.address = payload?.address?.trimStart()
+        payload.address = payload?.address?.trimStart();
       }
 
       if (payload?.dob) {
-        payload.dob = payload?.dob?.trim()
+        payload.dob = payload?.dob?.trim();
       }
 
       if (payload?.email) {
-        payload.email = payload?.email?.trim()
+        payload.email = payload?.email?.trim();
       }
-      // remove space from starting 
+      // remove space from starting
 
       if (payload?.name) {
-        payload.name = payload?.name?.trimStart()
+        payload.name = payload?.name?.trimStart();
       }
 
       // Validate name
-      if (payload?.name && typeof payload?.name !== 'string' || payload?.name?.length < 2) {
+      if (
+        (payload?.name && typeof payload?.name !== 'string') ||
+        payload?.name?.length < 2
+      ) {
         errors.push('Name must be at least 2 characters');
       }
 
       // Validate DOB
-      if (payload?.dob && (!/^\d{4}-\d{2}-\d{2}$/.test(payload?.dob) || isNaN(Date.parse(payload?.dob)))) {
+      if (
+        payload?.dob &&
+        (!/^\d{4}-\d{2}-\d{2}$/.test(payload?.dob) ||
+          isNaN(Date.parse(payload?.dob)))
+      ) {
         errors.push('DOB must be a valid date in YYYY-MM-DD format');
       }
 
       // Validate address
-      if (payload?.address && typeof payload?.address !== 'string' || payload?.address?.length < 5) {
+      if (
+        (payload?.address && typeof payload?.address !== 'string') ||
+        payload?.address?.length < 5
+      ) {
         errors.push('Address must be at least 5 characters');
       }
       // Validate file type
@@ -76,16 +103,30 @@ export class UpdateUserController {
 
       // Throw if any errors
       if (errors?.length > 0) {
-        return res.status(HttpStatus.CONFLICT).json({ data: null, errors, status: HttpStatus.CONFLICT, message: "Invalid Fields" })
+        return res
+          .status(HttpStatus.CONFLICT)
+          .json({
+            data: null,
+            errors,
+            status: HttpStatus.CONFLICT,
+            message: 'Invalid Fields',
+          });
       }
 
       const checkUserCollection: firebaseFunctionsTypes = await this.fb({
-        collectionName: collections.USER
-      })
-      let isUserExistorNot = await checkUserCollection?.get(payload?.userId)
+        collectionName: collections.USER,
+      });
+      let isUserExistorNot = await checkUserCollection?.get(payload?.userId);
 
       if (isUserExistorNot?.empty) {
-        return res.status(HttpStatus.CONFLICT).json({ data: null, errors: [], messgae: `User Does not exist`, status: HttpStatus.CONFLICT })
+        return res
+          .status(HttpStatus.CONFLICT)
+          .json({
+            data: null,
+            errors: [],
+            messgae: `User Does not exist`,
+            status: HttpStatus.CONFLICT,
+          });
       }
 
       if (isUserExistorNot?.isDeleted) {
@@ -93,7 +134,7 @@ export class UpdateUserController {
           status: HttpStatus.CONFLICT,
           errors: [],
           message: `User Not Found`,
-        })
+        });
       }
 
       if (!isUserExistorNot?.isOtpVerified) {
@@ -101,31 +142,29 @@ export class UpdateUserController {
           status: HttpStatus.CONFLICT,
           errors: [],
           message: `User Doest Not Completed the registration`,
-        })
+        });
       }
 
       let finalPayload: updateUserTypes = {
         ...payload,
-        updatedAt: new Date()
-      }
+        updatedAt: new Date(),
+      };
       if (idCard) {
         finalPayload = {
           ...finalPayload,
           userId: payload?.userId,
-          idCard
-        }
+          idCard,
+        };
       }
-      const response = await this.updateUserService.updateUser(finalPayload)
-      return res.status(HttpStatus.CREATED).json(response)
-    }
-    catch (err) {
-      Logger.error('Server error', err?.message)
+      const response = await this.updateUserService.updateUser(finalPayload);
+      return res.status(HttpStatus.CREATED).json(response);
+    } catch (err) {
+      Logger.error('Server error', err?.message);
       return res.status(500).json({
         status: HttpStatus.INTERNAL_SERVER_ERROR,
         errors: [err?.message],
         message: `Server Error`,
-      })
+      });
     }
   }
 }
-

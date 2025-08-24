@@ -1,1 +1,1 @@
-export * from './otp-verify-command-impl'
+export * from './otp-verify-command-impl';

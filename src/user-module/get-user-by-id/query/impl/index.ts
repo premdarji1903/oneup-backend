@@ -1,1 +1,1 @@
-export * from './get-user-by-id-query-impl'
+export * from './get-user-by-id-query-impl';

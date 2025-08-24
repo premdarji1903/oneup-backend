@@ -1,10 +1,10 @@
 export type updateEvents = {
-    eventId: string;
-    EventName?: string;
-}
+  eventId: string;
+  EventName?: string;
+};
 
 export type updateEventsResponse = {
-    errors: string[],
-    status: number,
-    message: string,
-}
+  errors: string[];
+  status: number;
+  message: string;
+};

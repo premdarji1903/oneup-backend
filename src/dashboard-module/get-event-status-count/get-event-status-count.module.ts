@@ -10,14 +10,14 @@ import { queryHandler } from './query/handler';
   controllers: [GetEventStatusCountController],
   providers: [GetEventStatusCountService, ...queryHandler],
 })
-export class RootGetEventStatusCountModule { }
+export class RootGetEventStatusCountModule {}
 
 export class GetEventStatusCountModule {
   static async forRootAsync(): Promise<DynamicModule> {
     return {
       module: RootGetEventStatusCountModule,
       imports: [CommonModule.forRootAsync()],
-      providers: [CommonService]
-    }
+      providers: [CommonService],
+    };
   }
 }

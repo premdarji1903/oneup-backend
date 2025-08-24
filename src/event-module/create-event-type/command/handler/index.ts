@@ -1,3 +1,3 @@
-import { CreateEventTypeCommandhandler } from "./create-event-type-command-handler";
+import { CreateEventTypeCommandhandler } from './create-event-type-command-handler';
 
-export const commandHandler = [CreateEventTypeCommandhandler]
+export const commandHandler = [CreateEventTypeCommandhandler];

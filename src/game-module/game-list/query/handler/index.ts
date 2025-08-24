@@ -1,3 +1,3 @@
-import { GameListQueryHandler } from "./game-list-query-handler";
+import { GameListQueryHandler } from './game-list-query-handler';
 
-export const queryHandler = [GameListQueryHandler]
+export const queryHandler = [GameListQueryHandler];

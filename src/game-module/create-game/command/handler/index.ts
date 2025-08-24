@@ -1,3 +1,3 @@
-import { CreateGameCommandHandler } from "./create-game-command-handler";
+import { CreateGameCommandHandler } from './create-game-command-handler';
 
-export const commandHandler = [CreateGameCommandHandler]
+export const commandHandler = [CreateGameCommandHandler];

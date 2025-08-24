@@ -5,8 +5,8 @@ import { GameListQueryImpl } from './query/impl';
 
 @Injectable()
 export class GameListService {
-  constructor(private readonly queryBus: QueryBus) { }
+  constructor(private readonly queryBus: QueryBus) {}
   async getAllGames(payload: payloadType) {
-    return this.queryBus.execute(new GameListQueryImpl(payload))
+    return this.queryBus.execute(new GameListQueryImpl(payload));
   }
 }

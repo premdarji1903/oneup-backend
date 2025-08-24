@@ -10,14 +10,14 @@ import { commandHandler } from './command/handler';
   controllers: [CreateGameController],
   providers: [CreateGameService, ...commandHandler],
 })
-export class RootCreateGameModule { }
+export class RootCreateGameModule {}
 
 export class CreateGameModule {
   static async forRootAsync(): Promise<DynamicModule> {
     return {
       module: RootCreateGameModule,
       imports: [CommonModule.forRootAsync()],
-      providers: [CommonService]
-    }
+      providers: [CommonService],
+    };
   }
 }

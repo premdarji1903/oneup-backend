@@ -5,8 +5,10 @@ import { UpdateUserCommandImpl } from './command/impl';
 
 @Injectable()
 export class UpdateUserService {
-  constructor(private readonly commandBus: CommandBus) { }
+  constructor(private readonly commandBus: CommandBus) {}
   async updateUser(updateUserPayload: updateUserTypes) {
-    return this.commandBus.execute(new UpdateUserCommandImpl(updateUserPayload))
+    return this.commandBus.execute(
+      new UpdateUserCommandImpl(updateUserPayload),
+    );
   }
 }

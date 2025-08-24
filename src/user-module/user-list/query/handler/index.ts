@@ -1,3 +1,3 @@
-import { UserListQueryHandler } from "./user-list-query-handler";
+import { UserListQueryHandler } from './user-list-query-handler';
 
-export const queryHandler = [UserListQueryHandler]
+export const queryHandler = [UserListQueryHandler];

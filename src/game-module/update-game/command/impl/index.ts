@@ -1,1 +1,1 @@
-export * from './update-game-command-impl'
+export * from './update-game-command-impl';

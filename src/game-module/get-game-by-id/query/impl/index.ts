@@ -1,1 +1,1 @@
-export * from './get-game-by-id-query-impl'
+export * from './get-game-by-id-query-impl';

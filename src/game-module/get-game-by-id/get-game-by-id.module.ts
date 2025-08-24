@@ -10,14 +10,14 @@ import { queryHandler } from './query/handler';
   controllers: [GetGameByIdController],
   providers: [GetGameByIdService, ...queryHandler],
 })
-export class RootGetGameByIdModule { }
+export class RootGetGameByIdModule {}
 
 export class GetGameByIdModule {
   static async forRootAsync(): Promise<DynamicModule> {
     return {
       module: RootGetGameByIdModule,
       imports: [CommonModule.forRootAsync()],
-      providers: [CommonService]
-    }
+      providers: [CommonService],
+    };
   }
 }

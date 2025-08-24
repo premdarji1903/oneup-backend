@@ -1,1 +1,1 @@
-export * from './decorator.types'
+export * from './decorator.types';

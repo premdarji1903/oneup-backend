@@ -8,17 +8,20 @@ import { EmailConfigurationService } from './email-configuration/email-configura
 @Module({
   imports: [ConfigModule.forRoot({ isGlobal: true })],
   providers: [CommonService, ConfigService],
-  exports: [CommonService]
+  exports: [CommonService],
 })
-export class RootCommonModule { }
+export class RootCommonModule {}
 
 export class CommonModule {
   static async forRootAsync(): Promise<DynamicModule> {
     return {
       module: RootCommonModule,
-      imports: [FirebaseConfigModule.forRootAsync(), EmailConfigurationModule.forRootAsync()],
+      imports: [
+        FirebaseConfigModule.forRootAsync(),
+        EmailConfigurationModule.forRootAsync(),
+      ],
       providers: [FirebaseConfigService, EmailConfigurationService],
-      exports: [FirebaseConfigService, EmailConfigurationService]
-    }
+      exports: [FirebaseConfigService, EmailConfigurationService],
+    };
   }
 }

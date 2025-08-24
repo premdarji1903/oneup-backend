@@ -1,1 +1,1 @@
-export * from './game-list-query-impl'
+export * from './game-list-query-impl';

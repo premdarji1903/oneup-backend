@@ -10,14 +10,14 @@ import { queryHandler } from './query/handler';
   controllers: [EventTypeByIdController],
   providers: [EventTypeByIdService, ...queryHandler],
 })
-export class RootEventTypeByIdModule { }
+export class RootEventTypeByIdModule {}
 
 export class EventTypeByIdModule {
   static async forRootAsync(): Promise<DynamicModule> {
     return {
       module: RootEventTypeByIdModule,
       imports: [CommonModule.forRootAsync()],
-      providers: [CommonService]
-    }
+      providers: [CommonService],
+    };
   }
 }

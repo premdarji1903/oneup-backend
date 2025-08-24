@@ -5,8 +5,8 @@ import { CommandBus } from '@nestjs/cqrs';
 
 @Injectable()
 export class DeleteEventService {
-  constructor(private readonly commandBus: CommandBus) { }
+  constructor(private readonly commandBus: CommandBus) {}
   deleteEvent(payload: DeleteEventRequest) {
-    return this.commandBus.execute(new DeleteEventCommandImpl(payload))
+    return this.commandBus.execute(new DeleteEventCommandImpl(payload));
   }
 }

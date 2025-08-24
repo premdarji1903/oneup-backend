@@ -5,8 +5,8 @@ import { OtpVerifyCommandImpl } from './command/impl';
 
 @Injectable()
 export class OtpVerifyService {
-  constructor(private commandBus: CommandBus) { }
+  constructor(private commandBus: CommandBus) {}
   async otpVerify(otpVerifyPayload: OtpVerifyRequestDTO) {
-    return this.commandBus.execute(new OtpVerifyCommandImpl(otpVerifyPayload))
+    return this.commandBus.execute(new OtpVerifyCommandImpl(otpVerifyPayload));
   }
 }

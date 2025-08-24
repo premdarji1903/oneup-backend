@@ -1,1 +1,1 @@
-export * from './logout-command-impl'
+export * from './logout-command-impl';

@@ -1,7 +1,7 @@
-import { IsNotEmpty, IsString } from "class-validator";
+import { IsNotEmpty, IsString } from 'class-validator';
 
 export class CreateEventTypeRequestDto {
-    @IsNotEmpty()
-    @IsString()
-    eventTypeName: string
+  @IsNotEmpty()
+  @IsString()
+  eventTypeName: string;
 }

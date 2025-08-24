@@ -5,8 +5,8 @@ import { logoutRequestType, logoutResponsetype } from './types';
 
 @Injectable()
 export class LogoutService {
-  constructor(private readonly comandBus: CommandBus) { }
+  constructor(private readonly comandBus: CommandBus) {}
   async logout(payload: logoutRequestType): Promise<logoutResponsetype> {
-    return this.comandBus.execute(new LogOutCommandImpl(payload))
+    return this.comandBus.execute(new LogOutCommandImpl(payload));
   }
 }

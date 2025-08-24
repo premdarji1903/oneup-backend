@@ -5,8 +5,8 @@ import { VerifyTokenCommandImpl } from './command/impl';
 
 @Injectable()
 export class VerifyTokenService {
-  constructor(private commandBus: CommandBus) { }
+  constructor(private commandBus: CommandBus) {}
   async verifyToken(verifyToken: VerifyTokenPayload) {
-    return this.commandBus.execute(new VerifyTokenCommandImpl(verifyToken))
+    return this.commandBus.execute(new VerifyTokenCommandImpl(verifyToken));
   }
 }

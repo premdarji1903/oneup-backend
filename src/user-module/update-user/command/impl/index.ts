@@ -1,1 +1,1 @@
-export * from './update-user-command-impl'
+export * from './update-user-command-impl';

@@ -5,20 +5,19 @@ import { CommonModule, CommonService } from '@oneup/common';
 import { CqrsModule } from '@nestjs/cqrs';
 import { commandHandler } from './command/handler';
 
-
 @Module({
   imports: [CqrsModule],
   controllers: [UpdateEventController],
   providers: [UpdateEventService, ...commandHandler],
 })
-export class RootUpdateEventModule { }
+export class RootUpdateEventModule {}
 
 export class UpdateEventModule {
   static async forRootAsync(): Promise<DynamicModule> {
     return {
       module: RootUpdateEventModule,
       imports: [CommonModule.forRootAsync()],
-      providers: [CommonService]
-    }
+      providers: [CommonService],
+    };
   }
 }

@@ -1,29 +1,35 @@
-import { Controller, Patch, Param, Res, Logger, HttpStatus } from '@nestjs/common';
+import {
+  Controller,
+  Patch,
+  Param,
+  Res,
+  Logger,
+  HttpStatus,
+} from '@nestjs/common';
 import { DeleteEventService } from './delete-event.service';
 import { Role, RoleEnum } from '@oneup/common';
 import { Response } from 'express';
 
 @Controller('delete-event')
 export class DeleteEventController {
-  constructor(private readonly deleteEventService: DeleteEventService) { }
+  constructor(private readonly deleteEventService: DeleteEventService) {}
 
   @Role({
-    allow: [RoleEnum.USER]
+    allow: [RoleEnum.USER],
   })
   @Patch(':id')
   async deleteGame(@Param('id') id: string, @Res() res: Response) {
     try {
       const response = await this.deleteEventService.deleteEvent({ id });
-      return res.status(HttpStatus.CREATED).json(response)
-    }
-    catch (err) {
-      Logger.error('Server error', err?.message)
+      return res.status(HttpStatus.CREATED).json(response);
+    } catch (err) {
+      Logger.error('Server error', err?.message);
       res.status(HttpStatus.INTERNAL_SERVER_ERROR).json({
         status: HttpStatus.INTERNAL_SERVER_ERROR,
         data: '',
         errors: [err?.message],
         message: `Server Error`,
-      })
+      });
     }
   }
 }

@@ -1,3 +1,3 @@
-import { DeleteGameCommandHandler } from "./delete-game-command-handler";
+import { DeleteGameCommandHandler } from './delete-game-command-handler';
 
-export const commandHandler = [DeleteGameCommandHandler]
+export const commandHandler = [DeleteGameCommandHandler];

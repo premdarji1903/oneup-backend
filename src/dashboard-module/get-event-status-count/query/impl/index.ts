@@ -1,1 +1,1 @@
-export * from './get-event-status-count.-query-impl'
+export * from './get-event-status-count.-query-impl';

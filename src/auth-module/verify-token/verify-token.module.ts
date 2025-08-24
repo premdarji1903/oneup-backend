@@ -10,14 +10,14 @@ import { commandHandler } from './command/handler';
   controllers: [VerifyTokenController],
   providers: [VerifyTokenService, ...commandHandler],
 })
-export class RotVerifyTokenModule { }
+export class RotVerifyTokenModule {}
 
 export class VerifyTokenModule {
   static async forRootAsync(): Promise<DynamicModule> {
     return {
       module: RotVerifyTokenModule,
       imports: [CommonModule.forRootAsync()],
-      providers: [CommonService]
-    }
+      providers: [CommonService],
+    };
   }
 }

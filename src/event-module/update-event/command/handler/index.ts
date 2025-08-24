@@ -1,3 +1,3 @@
-import { UpdateEventCommandHandler } from "./update-event-command-handler";
+import { UpdateEventCommandHandler } from './update-event-command-handler';
 
-export const commandHandler = [UpdateEventCommandHandler]
+export const commandHandler = [UpdateEventCommandHandler];

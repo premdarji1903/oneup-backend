@@ -1,3 +1,3 @@
-import { GetGameByIdQueryHandler } from "./get-game-by-id-query-handler";
+import { GetGameByIdQueryHandler } from './get-game-by-id-query-handler';
 
-export const queryHandler = [GetGameByIdQueryHandler]
+export const queryHandler = [GetGameByIdQueryHandler];

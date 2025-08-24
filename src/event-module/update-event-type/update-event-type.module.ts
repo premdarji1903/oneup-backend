@@ -10,14 +10,14 @@ import { CommonModule, CommonService } from '@oneup/common';
   controllers: [UpdateEventTypeController],
   providers: [UpdateEventTypeService, ...commandHandler],
 })
-export class RootUpdateEventTypeModule { }
+export class RootUpdateEventTypeModule {}
 
 export class UpdateEventTypeModul {
   static async forRootAsync(): Promise<DynamicModule> {
     return {
       module: RootUpdateEventTypeModule,
       imports: [CommonModule.forRootAsync()],
-      providers: [CommonService]
-    }
+      providers: [CommonService],
+    };
   }
 }

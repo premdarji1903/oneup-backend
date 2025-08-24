@@ -1,3 +1,3 @@
-import { GetEventByIdQueryHandler } from "./get-event-by-id-query-handler";
+import { GetEventByIdQueryHandler } from './get-event-by-id-query-handler';
 
-export const queryHandler = [GetEventByIdQueryHandler]
+export const queryHandler = [GetEventByIdQueryHandler];

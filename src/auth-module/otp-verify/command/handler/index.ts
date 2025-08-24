@@ -1,3 +1,3 @@
-import { OtpVerifyCommandHandler } from "./otp-verify-command-handler";
+import { OtpVerifyCommandHandler } from './otp-verify-command-handler';
 
-export const commandHandler = [OtpVerifyCommandHandler]
+export const commandHandler = [OtpVerifyCommandHandler];

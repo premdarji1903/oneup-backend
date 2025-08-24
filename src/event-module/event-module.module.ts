@@ -11,17 +11,24 @@ import { EventListModule } from './get-event-list/get-event-list.module';
 import { UpdateEventModule } from './update-event/update-event.module';
 
 @Module({})
-export class RootEventModule { }
+export class RootEventModule {}
 
 export class EventModule {
   static async forRootAsync(): Promise<DynamicModule> {
     return {
       module: RootEventModule,
-      imports: [CreateEventTypeModule.forRootAsync(), EventTypeListModule.forRootAsync(),
-      UpdateEventTypeModul.forRootAsync(), DeleteEventTypeModule.forRootAsync(),
-      EventTypeByIdModule.forRootAsync(), CreateEventModule.forRootAsync(),
-      GetEventByIdModule.forRootAsync(), DeleteEventModule.forRootAsync(),
-      EventListModule.forRootAsync(), UpdateEventModule.forRootAsync()]
-    }
+      imports: [
+        CreateEventTypeModule.forRootAsync(),
+        EventTypeListModule.forRootAsync(),
+        UpdateEventTypeModul.forRootAsync(),
+        DeleteEventTypeModule.forRootAsync(),
+        EventTypeByIdModule.forRootAsync(),
+        CreateEventModule.forRootAsync(),
+        GetEventByIdModule.forRootAsync(),
+        DeleteEventModule.forRootAsync(),
+        EventListModule.forRootAsync(),
+        UpdateEventModule.forRootAsync(),
+      ],
+    };
   }
 }

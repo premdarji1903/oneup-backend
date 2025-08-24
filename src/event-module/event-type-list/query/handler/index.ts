@@ -1,3 +1,3 @@
-import { EventTypeListQueryHandler} from "./event-type-list-query-handler";
+import { EventTypeListQueryHandler } from './event-type-list-query-handler';
 
-export const queryHandler = [EventTypeListQueryHandler]
+export const queryHandler = [EventTypeListQueryHandler];

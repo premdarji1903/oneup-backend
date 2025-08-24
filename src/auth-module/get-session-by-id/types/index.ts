@@ -1,3 +1,3 @@
 export type getSessionByIdtype = {
-    id: string
-}
+  id: string;
+};

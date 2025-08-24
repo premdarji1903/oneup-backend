@@ -1,1 +1,1 @@
-export * from './oneup.decorator'
+export * from './oneup.decorator';

@@ -1,7 +1,6 @@
-import { ICommand } from "@nestjs/cqrs";
-import { LoginRequestType } from "../../types";
-
+import { ICommand } from '@nestjs/cqrs';
+import { LoginRequestType } from '../../types';
 
 export class LoginCommandImpl implements ICommand {
-    constructor(readonly payload: LoginRequestType) { }
+  constructor(readonly payload: LoginRequestType) {}
 }

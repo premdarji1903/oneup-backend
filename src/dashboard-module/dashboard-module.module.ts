@@ -4,14 +4,17 @@ import { GetEventsByStatusModule } from './get-events-by-status/get-events-by-st
 import { UserRegistrationModule } from './user-registration/user-registration.module';
 
 @Module({})
-export class RootDashboardModule { }
+export class RootDashboardModule {}
 
 export class DashboardModule {
-    static async forRootAsync(): Promise<DynamicModule> {
-        return {
-            module: RootDashboardModule,
-            imports: [GetEventStatusCountModule.forRootAsync(),
-            GetEventsByStatusModule.forRootAsync(), UserRegistrationModule.forRootAsync()]
-        }
-    }
+  static async forRootAsync(): Promise<DynamicModule> {
+    return {
+      module: RootDashboardModule,
+      imports: [
+        GetEventStatusCountModule.forRootAsync(),
+        GetEventsByStatusModule.forRootAsync(),
+        UserRegistrationModule.forRootAsync(),
+      ],
+    };
+  }
 }

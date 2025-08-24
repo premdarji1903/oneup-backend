@@ -7,15 +7,20 @@ import { LogoutModule } from './logout/logout.module';
 import { VerifyTokenModule } from './verify-token/verify-token.module';
 
 @Module({})
-export class RootAuthModule { }
+export class RootAuthModule {}
 
 export class AuthModule {
   static async forRootAsync(): Promise<DynamicModule> {
     return {
       module: RootAuthModule,
-      imports: [GetSessionByIdModule.forRootAsync(), LoginModule.forRootAsync(),
-      RegistrationModule.forRootAsync(), OtpVerifyModule.forRootAsync(),
-      LogoutModule.forRootAsync(), VerifyTokenModule.forRootAsync()]
-    }
+      imports: [
+        GetSessionByIdModule.forRootAsync(),
+        LoginModule.forRootAsync(),
+        RegistrationModule.forRootAsync(),
+        OtpVerifyModule.forRootAsync(),
+        LogoutModule.forRootAsync(),
+        VerifyTokenModule.forRootAsync(),
+      ],
+    };
   }
 }

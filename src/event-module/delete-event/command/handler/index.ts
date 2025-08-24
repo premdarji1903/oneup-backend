@@ -1,3 +1,3 @@
-import { DeleteEventCommandHandler } from './delete-event-command-handler'
+import { DeleteEventCommandHandler } from './delete-event-command-handler';
 
-export const commandHandler = [DeleteEventCommandHandler]
+export const commandHandler = [DeleteEventCommandHandler];

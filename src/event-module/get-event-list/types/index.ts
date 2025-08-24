@@ -1,24 +1,24 @@
 export type payloadType = {
-    page?: number;
-    perPage?: number,
-    search?: string
-}
+  page?: number;
+  perPage?: number;
+  search?: string;
+};
 
 export type EventListResponse = {
-    errors: string[],
-    status: number,
-    message: string,
-    data: EventListTypes
-}
+  errors: string[];
+  status: number;
+  message: string;
+  data: EventListTypes;
+};
 
 export type EventListTypes = {
-    count: number;
-    EventDetails: EventDetails[]
-}
+  count: number;
+  EventDetails: EventDetails[];
+};
 export type EventDetails = {
-    id: string,
-    startDate: string,
-    endDate: string,
-    description: string
-    name: string,
-}
+  id: string;
+  startDate: string;
+  endDate: string;
+  description: string;
+  name: string;
+};

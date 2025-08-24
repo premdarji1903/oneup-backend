@@ -1,5 +1,5 @@
 export const emailTemplate = (otp: number, name: string) => {
-    return `<!DOCTYPE html>
+  return `<!DOCTYPE html>
 <html>
 <head>
     <style>
@@ -66,5 +66,5 @@ export const emailTemplate = (otp: number, name: string) => {
     </div>
 </body>
 </html>
-`
-}
+`;
+};

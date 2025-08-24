@@ -10,14 +10,14 @@ import { commandHandler } from './command/handler';
   controllers: [DeleteUserController],
   providers: [DeleteUserService, ...commandHandler],
 })
-export class RootDeleteUserModule { }
+export class RootDeleteUserModule {}
 
 export class DeleteUserModule {
   static async forRootAsync(): Promise<DynamicModule> {
     return {
       module: RootDeleteUserModule,
       imports: [CommonModule.forRootAsync()],
-      providers: [CommonService]
-    }
+      providers: [CommonService],
+    };
   }
 }

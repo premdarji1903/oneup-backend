@@ -6,14 +6,19 @@ import { DeleteGameModule } from './delete-game/delete-game.module';
 import { UpdateGameModule } from './update-game/update-game.module';
 
 @Module({})
-export class RootGameModule { }
+export class RootGameModule {}
 
 export class GameModule {
   static async forRootAsync(): Promise<DynamicModule> {
     return {
       module: RootGameModule,
-      imports: [CreateGameModule.forRootAsync(), GameListModule.forRootAsync(),
-      GetGameByIdModule.forRootAsync(), DeleteGameModule.forRootAsync(), UpdateGameModule.forRootAsync()]
-    }
+      imports: [
+        CreateGameModule.forRootAsync(),
+        GameListModule.forRootAsync(),
+        GetGameByIdModule.forRootAsync(),
+        DeleteGameModule.forRootAsync(),
+        UpdateGameModule.forRootAsync(),
+      ],
+    };
   }
 }

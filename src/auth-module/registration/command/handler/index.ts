@@ -1,3 +1,3 @@
-import { RegistrationCommandHandler } from "./registration-command-handler";
+import { RegistrationCommandHandler } from './registration-command-handler';
 
-export const commandHandler = [RegistrationCommandHandler]
+export const commandHandler = [RegistrationCommandHandler];

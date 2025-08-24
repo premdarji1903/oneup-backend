@@ -5,8 +5,8 @@ import { UserListQueryImpl } from './query/impl';
 
 @Injectable()
 export class UserListService {
-  constructor(private readonly queryBus: QueryBus) { }
+  constructor(private readonly queryBus: QueryBus) {}
   getAllUserList(payload: payloadType): Promise<any> {
-    return this.queryBus.execute(new UserListQueryImpl(payload))
+    return this.queryBus.execute(new UserListQueryImpl(payload));
   }
 }

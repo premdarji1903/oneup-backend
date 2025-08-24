@@ -1,3 +1,3 @@
-import { GetUserByIdQueryHandler } from "./get-user-by-id-query-handler";
+import { GetUserByIdQueryHandler } from './get-user-by-id-query-handler';
 
-export const queryHandler = [GetUserByIdQueryHandler]
+export const queryHandler = [GetUserByIdQueryHandler];

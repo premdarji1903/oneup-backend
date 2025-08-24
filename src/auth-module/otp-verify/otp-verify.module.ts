@@ -11,14 +11,14 @@ import { SendPalyerIdToEmail } from './send-player-id.service';
   controllers: [OtpVerifyController],
   providers: [OtpVerifyService, ...commandHandler, SendPalyerIdToEmail],
 })
-export class RootOtpVerifyModule { }
+export class RootOtpVerifyModule {}
 
 export class OtpVerifyModule {
   static async forRootAsync(): Promise<DynamicModule> {
     return {
       module: RootOtpVerifyModule,
       imports: [CommonModule.forRootAsync()],
-      providers: [CommonService]
-    }
+      providers: [CommonService],
+    };
   }
 }

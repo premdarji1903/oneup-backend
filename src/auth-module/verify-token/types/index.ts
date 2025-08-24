@@ -1,3 +1,3 @@
 export type VerifyTokenPayload = {
-    id: string
-}
+  id: string;
+};

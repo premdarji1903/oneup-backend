@@ -1,1 +1,1 @@
-export * from './create-event-type-command-impl'
+export * from './create-event-type-command-impl';

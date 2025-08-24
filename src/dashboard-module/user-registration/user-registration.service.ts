@@ -5,8 +5,8 @@ import { UserRegistrationCommandImpl } from './command/impl';
 
 @Injectable()
 export class UserRegistrationService {
-  constructor(private readonly commandBus: CommandBus) { }
+  constructor(private readonly commandBus: CommandBus) {}
   getEventsByStatus(payload: UserRegistrationRequest) {
-    return this.commandBus.execute(new UserRegistrationCommandImpl(payload))
+    return this.commandBus.execute(new UserRegistrationCommandImpl(payload));
   }
 }

@@ -10,14 +10,14 @@ import { queryHandler } from './query/handler';
   controllers: [GetUserByIdController],
   providers: [GetUserByIdService, ...queryHandler],
 })
-export class RootGetUserByIdModule { }
+export class RootGetUserByIdModule {}
 
 export class GetUserByIdModule {
   static async forRootAsync(): Promise<DynamicModule> {
     return {
       module: RootGetUserByIdModule,
       imports: [CommonModule.forRootAsync()],
-      providers: [CommonService]
-    }
+      providers: [CommonService],
+    };
   }
 }

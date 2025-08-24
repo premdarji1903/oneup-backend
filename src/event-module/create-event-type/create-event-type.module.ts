@@ -10,15 +10,14 @@ import { commandHandler } from './command/handler';
   controllers: [CreateEventTypeController],
   providers: [CreateEventTypeService, ...commandHandler],
 })
-export class RootCreateEventTypeModule { }
-
+export class RootCreateEventTypeModule {}
 
 export class CreateEventTypeModule {
   static async forRootAsync(): Promise<DynamicModule> {
     return {
       module: RootCreateEventTypeModule,
       imports: [CommonModule.forRootAsync()],
-      providers: [CommonService]
-    }
+      providers: [CommonService],
+    };
   }
 }

@@ -1,9 +1,9 @@
 export type CreateEventType = {
-    eventTypeName: string
-}
+  eventTypeName: string;
+};
 
 export type CreateEventTypeResponse = {
-    errors: string[],
-    status: number,
-    message: string,
-}
+  errors: string[];
+  status: number;
+  message: string;
+};

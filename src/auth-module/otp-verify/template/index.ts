@@ -1,4 +1,7 @@
-export function generateRegistrationEmailHTML(playerId: string, firstName?: string): string {
+export function generateRegistrationEmailHTML(
+  playerId: string,
+  firstName?: string,
+): string {
   return `
     <div style="font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f4f6f8; padding: 30px;">
       <div style="max-width: 600px; margin: auto; background-color: #ffffff; padding: 25px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">

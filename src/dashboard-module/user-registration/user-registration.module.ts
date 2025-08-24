@@ -10,14 +10,14 @@ import { commandHandler } from './command/handler';
   controllers: [UserRegistrationController],
   providers: [UserRegistrationService, ...commandHandler],
 })
-export class RootUserRegistrationModule { }
+export class RootUserRegistrationModule {}
 
 export class UserRegistrationModule {
   static async forRootAsync(): Promise<DynamicModule> {
     return {
       module: RootUserRegistrationModule,
       imports: [CommonModule.forRootAsync()],
-      providers: [CommonService]
-    }
+      providers: [CommonService],
+    };
   }
 }

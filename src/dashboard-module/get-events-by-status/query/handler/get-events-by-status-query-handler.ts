@@ -1,92 +1,99 @@
-import { ICommandHandler, QueryHandler } from "@nestjs/cqrs";
-import { GetEventsByStatusQueryImpl } from "../impl";
-import { collections, firebaseFunctionsTypes, oneup, } from "@oneup/common";
-import { HttpStatus } from "@nestjs/common";
-import { events, getEventStatusCountResponse, statusEnum } from "../../types";
+import { ICommandHandler, QueryHandler } from '@nestjs/cqrs';
+import { GetEventsByStatusQueryImpl } from '../impl';
+import { collections, firebaseFunctionsTypes, oneup } from '@oneup/common';
+import { HttpStatus } from '@nestjs/common';
+import { events, getEventStatusCountResponse, statusEnum } from '../../types';
 
 @QueryHandler(GetEventsByStatusQueryImpl)
 export class GetEventsByStatusQueryHandler
-    implements ICommandHandler<GetEventsByStatusQueryImpl> {
-    constructor() { }
+  implements ICommandHandler<GetEventsByStatusQueryImpl>
+{
+  constructor() {}
 
-    @oneup()
-    async fb({ ...options }: any): Promise<any> {
-        return options.return(options)
-    }
+  @oneup()
+  async fb({ ...options }: any): Promise<any> {
+    return options.return(options);
+  }
 
-    async execute(query: GetEventsByStatusQueryImpl): Promise<getEventStatusCountResponse> {
-        try {
+  async execute(
+    query: GetEventsByStatusQueryImpl,
+  ): Promise<getEventStatusCountResponse> {
+    try {
+      if (!query?.payload?.eventTypeId) {
+        return {
+          data: undefined,
+          status: HttpStatus.CONFLICT,
+          errors: [],
+          message: `Please Provide EventType id`,
+        };
+      }
+      const { eventTypeId, status } = query?.payload;
 
-            if (!query?.payload?.eventTypeId) {
-                return {
-                    data: undefined,
-                    status: HttpStatus.CONFLICT,
-                    errors: [],
-                    message: `Please Provide EventType id`,
-                }
-            }
-            const { eventTypeId, status } = query?.payload
+      const eventFb: firebaseFunctionsTypes = await this.fb({
+        collectionName: collections.EVENT,
+      });
 
-            const eventFb: firebaseFunctionsTypes = await this.fb({
-                collectionName: collections.EVENT
-            })
+      const eventCollection = await eventFb.collection();
 
-            const eventCollection = await eventFb.collection()
-
-            let result = await eventCollection?.where("eventTypes", "array-contains", eventTypeId).where('isDeleted', '==', false).get()
-            result = result?.docs?.length ? result?.docs?.map((data) => {
-                return {
-                    id: data?.id,
-                    ...data?.data()
-                }
-            }) : []
-
-            const finalResponse: events[] = this.getEventsByStatus(result, status)
-
+      let result = await eventCollection
+        ?.where('eventTypes', 'array-contains', eventTypeId)
+        .where('isDeleted', '==', false)
+        .get();
+      result = result?.docs?.length
+        ? result?.docs?.map((data) => {
             return {
-                data: finalResponse,
-                errors: [],
-                status: HttpStatus.OK,
-                message: 'Event Data Fetched successfully',
+              id: data?.id,
+              ...data?.data(),
             };
-        } catch (err) {
-            return {
-                data: undefined,
-                status: HttpStatus.CONFLICT,
-                errors: [err?.message],
-                message: `Server Error`,
-            };
-        }
+          })
+        : [];
+
+      const finalResponse: events[] = this.getEventsByStatus(result, status);
+
+      return {
+        data: finalResponse,
+        errors: [],
+        status: HttpStatus.OK,
+        message: 'Event Data Fetched successfully',
+      };
+    } catch (err) {
+      return {
+        data: undefined,
+        status: HttpStatus.CONFLICT,
+        errors: [err?.message],
+        message: `Server Error`,
+      };
     }
+  }
 
-    getEventsByStatus(events: any, status: string): events[] | [] {
-        status = status?.toUpperCase()
-        const today: Date = new Date();
-        today.setHours(0, 0, 0, 0); // normalize today (ignore time)
+  getEventsByStatus(events: any, status: string): events[] | [] {
+    status = status?.toUpperCase();
+    const today: Date = new Date();
+    today.setHours(0, 0, 0, 0); // normalize today (ignore time)
 
-        if (!events?.length) return [];
-        const finalEvents = events.filter(event => {
-            const start: Date = new Date(event.startDate);
-            const end: Date = new Date(event.endDate);
+    if (!events?.length) return [];
+    const finalEvents = events.filter((event) => {
+      const start: Date = new Date(event.startDate);
+      const end: Date = new Date(event.endDate);
 
-            start.setHours(0, 0, 0, 0);
-            end.setHours(0, 0, 0, 0);
+      start.setHours(0, 0, 0, 0);
+      end.setHours(0, 0, 0, 0);
 
-            if (status === statusEnum.COMPLETED?.toUpperCase()) {
-                return end < today;
-            } else if (status === statusEnum.UPCOMING?.toUpperCase()) {
-                return start > today;
-            } else if (status === statusEnum.ONGOING?.toUpperCase()) {
-                return start <= today && end >= today;
-            }
-            return false;
-        });
-        return finalEvents?.map((evnt: any) => {
-            return {
-                id: evnt?.id,
-                name: evnt?.name,
-                description: evnt?.description
-            }
-        })
-    }
+      if (status === statusEnum.COMPLETED?.toUpperCase()) {
+        return end < today;
+      } else if (status === statusEnum.UPCOMING?.toUpperCase()) {
+        return start > today;
+      } else if (status === statusEnum.ONGOING?.toUpperCase()) {
+        return start <= today && end >= today;
+      }
+      return false;
+    });
+    return finalEvents?.map((evnt: any) => {
+      return {
+        id: evnt?.id,
+        name: evnt?.name,
+        description: evnt?.description,
+      };
+    });
+  }
 }

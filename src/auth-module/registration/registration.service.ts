@@ -5,9 +5,9 @@ import { createUserPayload } from './types/registration-types';
 
 @Injectable()
 export class RegistrationService {
-    constructor(private commandBus: CommandBus) { }
+  constructor(private commandBus: CommandBus) {}
 
-    async registration(payload: createUserPayload): Promise<any> {
-        return this.commandBus.execute(new RegistrationCommandImpl(payload))
-    }
+  async registration(payload: createUserPayload): Promise<any> {
+    return this.commandBus.execute(new RegistrationCommandImpl(payload));
+  }
 }

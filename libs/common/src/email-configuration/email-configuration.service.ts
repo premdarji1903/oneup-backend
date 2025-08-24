@@ -11,27 +11,34 @@ export class EmailConfigurationService {
 
   constructor(private readonly configService?: ConfigService) {
     this.transporter = nodemailer.createTransport({
-      host: this.configService.get("SMTP_HOST"),
-      port: Number(this.configService.get("SMTP_PORT")),
-      secure: this.configService.get("SMTP_PORT") === '465',
+      host: this.configService.get('SMTP_HOST'),
+      port: Number(this.configService.get('SMTP_PORT')),
+      secure: this.configService.get('SMTP_PORT') === '465',
       auth: {
-        user: this.configService.get("SMTP_USER"),
-        pass: this.configService.get("SMTP_PASS"),
+        user: this.configService.get('SMTP_USER'),
+        pass: this.configService.get('SMTP_PASS'),
       },
     });
   }
 
-  async sendEmail(options: { email: string; name?: string, subject: string, html: string }) {
+  async sendEmail(options: {
+    email: string;
+    name?: string;
+    subject: string;
+    html: string;
+  }) {
     try {
       const mailOptions = {
         from: `"🔔 OneUp Support" <${process.env.SMTP_USER}>`,
         to: options.email,
         subject: options.subject,
-        html: options?.html
+        html: options?.html,
       };
 
       const info = await this.transporter.sendMail(mailOptions);
-      Logger.log(`Email successfully dispatched to ${options.email}, Message ID: ${info.messageId}`);
+      Logger.log(
+        `Email successfully dispatched to ${options.email}, Message ID: ${info.messageId}`,
+      );
     } catch (error) {
       Logger.error(`Failed to send email: ${error.message}`);
       throw error;

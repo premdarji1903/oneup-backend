@@ -1,1 +1,1 @@
-export * from './verify-token-command-impl'
+export * from './verify-token-command-impl';

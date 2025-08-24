@@ -1,4 +1,4 @@
 export type otpVerifyPayload = {
-    id: string;
-    otp: number
-}
+  id: string;
+  otp: number;
+};

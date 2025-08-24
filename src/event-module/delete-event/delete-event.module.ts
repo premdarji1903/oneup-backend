@@ -10,14 +10,14 @@ import { CommonModule, CommonService } from '@oneup/common';
   controllers: [DeleteEventController],
   providers: [DeleteEventService, ...commandHandler],
 })
-export class RootDeleteEventModule { }
+export class RootDeleteEventModule {}
 
 export class DeleteEventModule {
   static async forRootAsync(): Promise<DynamicModule> {
     return {
       module: RootDeleteEventModule,
       imports: [CommonModule.forRootAsync()],
-      providers: [CommonService]
-    }
+      providers: [CommonService],
+    };
   }
 }

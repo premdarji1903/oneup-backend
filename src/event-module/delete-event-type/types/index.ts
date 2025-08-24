@@ -1,9 +1,9 @@
 export type DeleteEventTypeRequest = {
-    id: string
-}
+  id: string;
+};
 
 export type DeleteEventTypeResponse = {
-    errors: string[],
-    status: number,
-    message: string
-}
+  errors: string[];
+  status: number;
+  message: string;
+};

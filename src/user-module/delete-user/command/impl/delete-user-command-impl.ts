@@ -1,6 +1,6 @@
-import { ICommand } from "@nestjs/cqrs";
-import { DeleteUserRequest } from "../../types";
+import { ICommand } from '@nestjs/cqrs';
+import { DeleteUserRequest } from '../../types';
 
 export class DeleteUserCommandImpl implements ICommand {
-    constructor(readonly payload: DeleteUserRequest) { }
+  constructor(readonly payload: DeleteUserRequest) {}
 }

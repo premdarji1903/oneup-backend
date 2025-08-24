@@ -1,6 +1,22 @@
-import { Controller, Body, Patch, UseInterceptors, UploadedFile, Res, Logger, HttpStatus } from '@nestjs/common';
+import {
+  Controller,
+  Body,
+  Patch,
+  UseInterceptors,
+  UploadedFile,
+  Res,
+  Logger,
+  HttpStatus,
+} from '@nestjs/common';
 import { UpdateGameService } from './update-game.service';
-import { collections, convertToDTO, firebaseFunctionsTypes, oneup, Role, RoleEnum } from '@oneup/common';
+import {
+  collections,
+  convertToDTO,
+  firebaseFunctionsTypes,
+  oneup,
+  Role,
+  RoleEnum,
+} from '@oneup/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { Response } from 'express';
 import { UpdateGameDTO } from './dto/update-game.-request-dto';
@@ -8,34 +24,36 @@ import { updateGameTypes } from './types';
 
 @Controller('update-game')
 export class UpdateGameController {
-
   @oneup()
   async fb({ ...options }: any): Promise<any> {
-    return options.return(options)
+    return options.return(options);
   }
-  constructor(private readonly updateGameService: UpdateGameService) { }
+  constructor(private readonly updateGameService: UpdateGameService) {}
 
   @Role({
-    allow: [RoleEnum.ADMIN]
+    allow: [RoleEnum.ADMIN],
   })
   @UseInterceptors(FileInterceptor('logo'))
   @Patch()
-  async update(@UploadedFile() logo: Express.Multer.File,
-    @Res() res: Response, @Body(convertToDTO(UpdateGameDTO)) payload: UpdateGameDTO) {
+  async update(
+    @UploadedFile() logo: Express.Multer.File,
+    @Res() res: Response,
+    @Body(convertToDTO(UpdateGameDTO)) payload: UpdateGameDTO,
+  ) {
     try {
       const errors: string[] = [];
       // trim the values
 
       if (payload?.name) {
-        payload.name = payload?.name?.trim()
+        payload.name = payload?.name?.trim();
       }
 
       if (payload?.status) {
-        payload.status = payload?.status?.trim()
+        payload.status = payload?.status?.trim();
       }
 
       if (payload?.description) {
-        payload.description = payload?.description?.trimStart()
+        payload.description = payload?.description?.trimStart();
       }
       // Validate file type
       const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg'];
@@ -45,16 +63,30 @@ export class UpdateGameController {
 
       // Throw if any errors
       if (errors?.length > 0) {
-        return res.status(HttpStatus.CONFLICT).json({ data: null, errors, status: HttpStatus.CONFLICT, message: "Invalid Fields" })
+        return res
+          .status(HttpStatus.CONFLICT)
+          .json({
+            data: null,
+            errors,
+            status: HttpStatus.CONFLICT,
+            message: 'Invalid Fields',
+          });
       }
 
       const checkGameCollection: firebaseFunctionsTypes = await this.fb({
-        collectionName: collections.GAME
-      })
-      let isGameExistorNot = await checkGameCollection?.get(payload?.gameId)
+        collectionName: collections.GAME,
+      });
+      let isGameExistorNot = await checkGameCollection?.get(payload?.gameId);
 
       if (isGameExistorNot?.empty) {
-        return res.status(HttpStatus.CONFLICT).json({ data: null, errors: [], messgae: `Hame Does not exist`, status: HttpStatus.CONFLICT })
+        return res
+          .status(HttpStatus.CONFLICT)
+          .json({
+            data: null,
+            errors: [],
+            messgae: `Hame Does not exist`,
+            status: HttpStatus.CONFLICT,
+          });
       }
 
       if (isGameExistorNot?.isDeleted) {
@@ -62,31 +94,30 @@ export class UpdateGameController {
           status: HttpStatus.CONFLICT,
           errors: [],
           message: `Game Not Found`,
-        })
+        });
       }
 
       let finalPayload: updateGameTypes = {
         ...payload,
         status: payload?.status ? payload?.status : isGameExistorNot?.status,
-        updatedAt: new Date()
-      }
+        updatedAt: new Date(),
+      };
       if (logo) {
         finalPayload = {
           ...finalPayload,
           gameId: payload?.gameId,
-          logo
-        }
+          logo,
+        };
       }
-      const response = await this.updateGameService.updateGame(finalPayload)
-      return res.status(HttpStatus.CREATED).json(response)
-    }
-    catch (err) {
-      Logger.error('Server error', err?.message)
+      const response = await this.updateGameService.updateGame(finalPayload);
+      return res.status(HttpStatus.CREATED).json(response);
+    } catch (err) {
+      Logger.error('Server error', err?.message);
       return res.status(500).json({
         status: HttpStatus.INTERNAL_SERVER_ERROR,
         errors: [err?.message],
         message: `Server Error`,
-      })
+      });
     }
   }
 }

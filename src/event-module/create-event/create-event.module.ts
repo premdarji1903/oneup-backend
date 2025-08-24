@@ -7,9 +7,13 @@ import { commandHandler } from './command/handler';
 import { SendEventNotificationService } from './send-event-notification/send-event-notification.service';
 
 @Module({
-  imports:[CqrsModule],
+  imports: [CqrsModule],
   controllers: [CreateEventController],
-  providers: [CreateEventService,...commandHandler, SendEventNotificationService],
+  providers: [
+    CreateEventService,
+    ...commandHandler,
+    SendEventNotificationService,
+  ],
 })
 export class RootCreateEventModule {}
 
@@ -18,7 +22,7 @@ export class CreateEventModule {
     return {
       module: RootCreateEventModule,
       imports: [CommonModule.forRootAsync()],
-      providers: [CommonService]
-    }
+      providers: [CommonService],
+    };
   }
 }

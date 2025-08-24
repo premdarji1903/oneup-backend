@@ -1,3 +1,3 @@
-import { GetSessionByIdQueryHandler } from "./get-session-by-id-query-handler";
+import { GetSessionByIdQueryHandler } from './get-session-by-id-query-handler';
 
-export const queryHandler = [GetSessionByIdQueryHandler]
+export const queryHandler = [GetSessionByIdQueryHandler];

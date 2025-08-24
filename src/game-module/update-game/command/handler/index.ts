@@ -1,3 +1,3 @@
-import { UpdateGameCommandHandler } from "./update-game-command-handler";
+import { UpdateGameCommandHandler } from './update-game-command-handler';
 
-export const commandHandler = [UpdateGameCommandHandler]
+export const commandHandler = [UpdateGameCommandHandler];

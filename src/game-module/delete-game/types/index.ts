@@ -1,9 +1,9 @@
 export type DeleteGameRequest = {
-    id: string
-}
+  id: string;
+};
 
 export type DeleteGameResponse = {
-    errors: string[],
-    status: number,
-    message: string
-}
+  errors: string[];
+  status: number;
+  message: string;
+};

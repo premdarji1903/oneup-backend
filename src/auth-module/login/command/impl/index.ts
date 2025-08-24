@@ -1,1 +1,1 @@
-export * from './login-command-impl'
+export * from './login-command-impl';

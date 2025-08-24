@@ -5,8 +5,8 @@ import { QueryBus } from '@nestjs/cqrs';
 
 @Injectable()
 export class EventTypeListService {
-  constructor(private readonly queryBus: QueryBus) { }
+  constructor(private readonly queryBus: QueryBus) {}
   async getAllEventTypes(payload: payloadType) {
-    return this.queryBus.execute(new EventTypeListQueryImpl(payload))
+    return this.queryBus.execute(new EventTypeListQueryImpl(payload));
   }
 }

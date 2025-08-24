@@ -1,3 +1,3 @@
-import { VerifyTokenCommandHandler } from "./verify-token-command-handler";
+import { VerifyTokenCommandHandler } from './verify-token-command-handler';
 
-export const commandHandler = [VerifyTokenCommandHandler]
+export const commandHandler = [VerifyTokenCommandHandler];

@@ -12,16 +12,21 @@ import { DashboardModule } from './dashboard-module/dashboard-module.module';
   controllers: [AppController],
   providers: [AppService],
 })
-export class RootAppModule { }
+export class RootAppModule {}
 
 export class AppModule {
   static async forRootAsync(): Promise<DynamicModule> {
     return {
       module: RootAppModule,
-      imports: [CommonModule.forRootAsync(), AuthModule.forRootAsync(),
-      UserModule.forRootAsync(), GameModule.forRootAsync(),
-      EventModule.forRootAsync(), DashboardModule.forRootAsync()],
-      providers: [CommonService]
-    }
+      imports: [
+        CommonModule.forRootAsync(),
+        AuthModule.forRootAsync(),
+        UserModule.forRootAsync(),
+        GameModule.forRootAsync(),
+        EventModule.forRootAsync(),
+        DashboardModule.forRootAsync(),
+      ],
+      providers: [CommonService],
+    };
   }
 }

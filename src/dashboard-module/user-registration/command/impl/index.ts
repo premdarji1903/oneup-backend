@@ -1,1 +1,1 @@
-export * from './user-registration-command-impl'
+export * from './user-registration-command-impl';

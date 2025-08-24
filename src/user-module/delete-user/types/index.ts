@@ -1,9 +1,9 @@
 export type DeleteUserRequest = {
-    id: string;
-}
+  id: string;
+};
 
 export type DeleteUserResponse = {
-    errors: string[],
-    status: number,
-    message: string
-}
+  errors: string[];
+  status: number;
+  message: string;
+};

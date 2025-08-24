@@ -4,8 +4,8 @@ import { GetUserByIdQueryImpl } from './query/impl';
 
 @Injectable()
 export class GetUserByIdService {
-    constructor(private readonly queryBus: QueryBus) { }
-    getUserByid(id: string) {
-        return this.queryBus.execute(new GetUserByIdQueryImpl({ id }))
-    }
+  constructor(private readonly queryBus: QueryBus) {}
+  getUserByid(id: string) {
+    return this.queryBus.execute(new GetUserByIdQueryImpl({ id }));
+  }
 }

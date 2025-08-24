@@ -10,14 +10,14 @@ import { CqrsModule } from '@nestjs/cqrs';
   controllers: [RegistrationController],
   providers: [RegistrationService, ...commandHandler],
 })
-export class RootRegistrationModule { }
+export class RootRegistrationModule {}
 
 export class RegistrationModule {
   static async forRootAsync(): Promise<DynamicModule> {
     return {
       module: RootRegistrationModule,
       imports: [CommonModule.forRootAsync()],
-      providers: [CommonService]
-    }
+      providers: [CommonService],
+    };
   }
 }

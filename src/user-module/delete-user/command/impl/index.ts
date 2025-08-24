@@ -1,1 +1,1 @@
-export * from './delete-user-command-impl'
+export * from './delete-user-command-impl';

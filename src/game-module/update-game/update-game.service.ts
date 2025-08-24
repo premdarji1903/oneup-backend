@@ -5,8 +5,10 @@ import { UpdateGameCommandImpl } from './command/impl';
 
 @Injectable()
 export class UpdateGameService {
-  constructor(private readonly commandBus: CommandBus) { }
+  constructor(private readonly commandBus: CommandBus) {}
   async updateGame(updateUserPayload: updateGameTypes) {
-    return this.commandBus.execute(new UpdateGameCommandImpl(updateUserPayload))
+    return this.commandBus.execute(
+      new UpdateGameCommandImpl(updateUserPayload),
+    );
   }
 }

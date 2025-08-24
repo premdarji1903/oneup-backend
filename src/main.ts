@@ -10,12 +10,12 @@ async function bootstrap() {
       whitelist: true,
       forbidNonWhitelisted: true,
       transform: true,
-    })
+    }),
   );
   await app.listen(process.env.PORT);
   Logger.log(
     `${colors.bgBlue.white.bold(`OneUp App`)} ${colors.green.bold('▶ is running on')} ${colors.bgBlack.yellow.bold(` localhost:${process.env.PORT} `)}`,
-    'Bootstrap'
+    'Bootstrap',
   );
 }
 bootstrap();

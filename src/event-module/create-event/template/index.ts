@@ -1,7 +1,7 @@
 export const eventEmailTemplate = (
   eventName: string,
   startDate: string,
-  endDate: string
+  endDate: string,
 ) => {
   // Convert dates to DD-MM-YYYY format
   const formatDate = (dateStr: string) => {

@@ -1,1 +1,1 @@
-export * from './get-event-by-id-query-impl'
+export * from './get-event-by-id-query-impl';

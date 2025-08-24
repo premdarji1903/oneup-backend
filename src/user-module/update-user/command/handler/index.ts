@@ -1,3 +1,3 @@
-import { UpdateUserCommandHandler } from "./update-user-command-handler";
+import { UpdateUserCommandHandler } from './update-user-command-handler';
 
-export const commandHandler = [UpdateUserCommandHandler]
+export const commandHandler = [UpdateUserCommandHandler];

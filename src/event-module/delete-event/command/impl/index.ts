@@ -1,1 +1,1 @@
-export * from './delete-event-command-impl'
+export * from './delete-event-command-impl';

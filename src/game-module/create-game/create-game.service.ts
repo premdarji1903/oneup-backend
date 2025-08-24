@@ -5,8 +5,8 @@ import { CreateGameCommandImpl } from './command/impl';
 
 @Injectable()
 export class CreateGameService {
-  constructor(private readonly commandBus: CommandBus) { }
+  constructor(private readonly commandBus: CommandBus) {}
   async createGameService(payload: createGameType) {
-    return this.commandBus.execute(new CreateGameCommandImpl(payload))
+    return this.commandBus.execute(new CreateGameCommandImpl(payload));
   }
 }
