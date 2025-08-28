@@ -57,7 +57,7 @@ export class EventTypeListQueryHandler
         'isDeleted',
         '==',
         false,
-      ).orderBy('createdAt');
+      ).orderBy('createdAt', 'desc');
 
       // If search is empty, use offset + limit directly
       if (!query?.search) {

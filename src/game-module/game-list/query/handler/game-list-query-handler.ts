@@ -55,13 +55,13 @@ export class GameListQueryHandler
       const gameCollection = await gameFb?.collection();
       let query = gameCollection
         .where('isDeleted', '==', false)
-        .orderBy('createdAt');
+        .orderBy('createdAt', 'desc');
 
       if (payload?.type?.toLowerCase() === 'event') {
         query = gameCollection
           .where('isDeleted', '==', false)
           .where('status', '==', true)
-          .orderBy('createdAt');
+          .orderBy('createdAt', 'desc');
       }
       return this.getGameListing(query, payload);
     } catch (err) {

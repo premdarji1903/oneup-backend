@@ -57,7 +57,7 @@ export class UserListQueryHandler
         .where('isDeleted', '==', false)
         .where('isOtpVerified', '==', true)
         .where('role', '==', 60)
-        .orderBy('createdAt');
+        .orderBy('createdAt', 'desc');
 
       // If search is empty, use offset + limit directly
       if (!query?.search) {

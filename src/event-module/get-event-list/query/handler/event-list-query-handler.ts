@@ -55,6 +55,7 @@ export class EventListQueryHandler
       const EventCollection = await EventFb?.collection();
       const baseQuery = EventCollection.where('isDeleted', '==', false).orderBy(
         'createdAt',
+        'desc',
       );
 
       // If search is empty, use offset + limit directly
@@ -75,6 +76,8 @@ export class EventListQueryHandler
             startDate: data?.startDate ?? '',
             endDate: data?.endDate ?? '',
             description: data?.description,
+            registrationStartDate: data?.registrationStartDate ?? '',
+            registrationEndDate: data?.registrationEndDate ?? '',
           };
         });
 
@@ -96,6 +99,8 @@ export class EventListQueryHandler
             startDate: data?.startDate ?? '',
             endDate: data?.endDate ?? '',
             description: data?.description,
+            registrationStartDate: data?.registrationStartDate ?? '',
+            registrationEndDate: data?.registrationEndDate ?? '',
           };
         })
         .filter((Event) =>
@@ -114,6 +119,8 @@ export class EventListQueryHandler
           startDate: Event?.startDate ?? '',
           endDate: Event?.endDate ?? '',
           description: Event?.description,
+          registrationStartDate: Event?.registrationStartDate ?? '',
+          registrationEndDate: Event?.registrationEndDate ?? '',
         }));
 
       return {
