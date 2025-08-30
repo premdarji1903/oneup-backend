@@ -129,14 +129,12 @@ export class RegistrationController {
 
       // Throw if any errors
       if (errors.length > 0) {
-        return res
-          .status(HttpStatus.CONFLICT)
-          .json({
-            data: null,
-            errors,
-            status: HttpStatus.CONFLICT,
-            message: 'Invalid Fields',
-          });
+        return res.status(HttpStatus.CONFLICT).json({
+          data: null,
+          errors,
+          status: HttpStatus.CONFLICT,
+          message: 'Invalid Fields',
+        });
       }
 
       const checkUserCollection: firebaseFunctionsTypes = await this.fb({
@@ -148,15 +146,27 @@ export class RegistrationController {
         .limit(1)
         .get();
 
+      const isEmailExistorNot = await fbCollection
+        .where('email', '==', payload?.email?.toLowerCase())
+        .limit(1)
+        .get();
+
       if (!isUserExistorNot.empty) {
-        return res
-          .status(HttpStatus.CONFLICT)
-          .json({
-            data: null,
-            errors: [],
-            messgae: `User is already exist with this username ${payload?.username}`,
-            status: HttpStatus.CONFLICT,
-          });
+        return res.status(HttpStatus.CONFLICT).json({
+          data: null,
+          errors: [],
+          messgae: `User is already exist with this username ${payload?.username}`,
+          status: HttpStatus.CONFLICT,
+        });
+      }
+
+      if (!isEmailExistorNot.empty) {
+        return res.status(HttpStatus.CONFLICT).json({
+          data: null,
+          errors: [],
+          messgae: `User is already exist with this email ${payload?.email}`,
+          status: HttpStatus.CONFLICT,
+        });
       }
       const response = await this.registrationService.registration({
         idCard,
