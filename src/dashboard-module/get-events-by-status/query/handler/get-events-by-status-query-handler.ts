@@ -35,10 +35,40 @@ export class GetEventsByStatusQueryHandler
 
       const eventCollection = await eventFb.collection();
 
+      // if the status is upcoming then display all the upcoming events
+
+      if (status?.toUpperCase() === statusEnum.UPCOMING?.toUpperCase()) {
+        let upcomingEvents = await eventCollection
+          .where('isDeleted', '==', false)
+          .orderBy('updatedAt', 'desc')
+          .get();
+
+        upcomingEvents = upcomingEvents?.docs?.length
+          ? upcomingEvents?.docs?.map((data) => {
+              return {
+                id: data?.id,
+                ...data?.data(),
+              };
+            })
+          : [];
+
+        const finalResponse: events[] = this.getEventsByStatus(
+          upcomingEvents,
+          status,
+        );
+
+        return {
+          data: finalResponse,
+          errors: [],
+          status: HttpStatus.OK,
+          message: 'Event Data Fetched successfully',
+        };
+      }
       let result = await eventCollection
         ?.where('eventTypes', 'array-contains', eventTypeId)
         .where('isDeleted', '==', false)
         .get();
+
       result = result?.docs?.length
         ? result?.docs?.map((data) => {
             return {
