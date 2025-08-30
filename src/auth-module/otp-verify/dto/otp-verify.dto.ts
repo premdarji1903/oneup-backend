@@ -1,4 +1,10 @@
-import { IsNotEmpty, IsNumber, IsString } from 'class-validator';
+import {
+  IsBoolean,
+  IsNotEmpty,
+  IsNumber,
+  IsOptional,
+  IsString,
+} from 'class-validator';
 
 export class OtpVerifyRequestDTO {
   @IsString()
@@ -8,4 +14,8 @@ export class OtpVerifyRequestDTO {
   @IsNumber()
   @IsNotEmpty()
   otp: number;
+
+  @IsOptional()
+  @IsBoolean()
+  isFromForgotPassword?: boolean;
 }

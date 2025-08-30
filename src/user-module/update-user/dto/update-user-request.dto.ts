@@ -29,4 +29,13 @@ export class UpdateUserDTO {
   @IsOptional()
   @IsString()
   email?: string;
+
+  // used for forgot password
+  @IsOptional()
+  @IsString()
+  password?: string;
+
+  @IsOptional()
+  @IsString()
+  confirmPassword?: string;
 }

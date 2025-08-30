@@ -22,6 +22,30 @@ export class OtpVerifyCommandHandler
         collectionName: collections.OTP,
       });
       const otpCollection = await otpFb.collection();
+
+      // check if the request is comming from forgot password
+
+      if (command?.payload?.isFromForgotPassword) {
+        const otpData = await otpCollection
+          .where('userId', '==', id)
+          .where('otp', '==', otp)
+          .where('isFromForgotPassword', '==', true)
+          .where('expiresAt', '>', new Date())
+          .get();
+
+        if (otpData.empty) {
+          return {
+            errors: [],
+            status: HttpStatus.CONFLICT,
+            message: 'Otp Invalid',
+          };
+        }
+        return {
+          errors: [],
+          status: HttpStatus.OK,
+          message: 'Otp Verify successfully',
+        };
+      }
       // check if the otp is valid or not
       const otpData = await otpCollection
         .where('userId', '==', id)

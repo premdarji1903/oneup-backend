@@ -3,6 +3,7 @@ import { UpdateUserCommandImpl } from '../impl';
 import { upateUserResponse } from '../../types';
 import { HttpStatus } from '@nestjs/common';
 import { collections, firebaseFunctionsTypes, oneup } from '@oneup/common';
+import * as bcrypt from 'bcryptjs';
 
 @CommandHandler(UpdateUserCommandImpl)
 export class UpdateUserCommandHandler
@@ -22,9 +23,33 @@ export class UpdateUserCommandHandler
           ...updatedData,
         };
       }
+
+      // check if the password exist or not
       const userFb: firebaseFunctionsTypes = await this.fb({
         collectionName: collections.USER,
       });
+      if (rest?.password) {
+        const getUserDetails = await userFb.get(userId);
+        const isPassSame = await bcrypt.compare(
+          rest?.password,
+          getUserDetails?.password,
+        );
+
+        if (isPassSame) {
+          return {
+            errors: [],
+            status: HttpStatus.CONFLICT,
+            message: 'Please Provide Different Password',
+          };
+        }
+        const password: string = await bcrypt.hash(rest?.password, 10);
+        updatedData = {
+          ...updatedData,
+          password,
+          confirmPassword: password,
+        };
+      }
+
       // update the user details
       const userUpdated = await userFb?.update(userId, updatedData);
 

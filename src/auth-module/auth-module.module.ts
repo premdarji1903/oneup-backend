@@ -5,6 +5,7 @@ import { RegistrationModule } from './registration/registration.module';
 import { OtpVerifyModule } from './otp-verify/otp-verify.module';
 import { LogoutModule } from './logout/logout.module';
 import { VerifyTokenModule } from './verify-token/verify-token.module';
+import { ForgotPasswordModule } from './forgot-password/forgot-password.module';
 
 @Module({})
 export class RootAuthModule {}
@@ -20,6 +21,7 @@ export class AuthModule {
         OtpVerifyModule.forRootAsync(),
         LogoutModule.forRootAsync(),
         VerifyTokenModule.forRootAsync(),
+        ForgotPasswordModule.forRootAsync(),
       ],
     };
   }

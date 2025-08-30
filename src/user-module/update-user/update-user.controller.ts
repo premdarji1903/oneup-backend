@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import {
   Controller,
   Body,
@@ -30,9 +31,9 @@ export class UpdateUserController {
   }
 
   constructor(private readonly updateUserService: UpdateUserService) {}
-  @Role({
-    allow: [RoleEnum.ADMIN],
-  })
+  // @Role({
+  //   allow: [RoleEnum.ADMIN],
+  // })
   @UseInterceptors(FileInterceptor('idCard'))
   @Patch()
   async create(
@@ -60,6 +61,14 @@ export class UpdateUserController {
 
       if (payload?.name) {
         payload.name = payload?.name?.trimStart();
+      }
+
+      if (payload?.password) {
+        payload.password = payload?.password?.trim();
+      }
+
+      if (payload?.confirmPassword) {
+        payload.confirmPassword = payload?.confirmPassword?.trim();
       }
 
       // Validate name
@@ -101,32 +110,49 @@ export class UpdateUserController {
         errors.push('Email must be a valid email address');
       }
 
+      const passwordRegex =
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,20}$/;
+
+      if (
+        (payload?.password && typeof payload?.password !== 'string') ||
+        !passwordRegex.test(payload?.password)
+      ) {
+        errors.push(
+          'Password must be 6–20 characters and include at least one uppercase letter, one lowercase letter, one number, and one special character',
+        );
+      }
+
+      // Validate confirmPassword
+      if (
+        payload?.password &&
+        payload?.confirmPassword &&
+        payload?.password !== payload?.confirmPassword
+      ) {
+        errors.push('Password and Confirm Password must match');
+      }
+
       // Throw if any errors
       if (errors?.length > 0) {
-        return res
-          .status(HttpStatus.CONFLICT)
-          .json({
-            data: null,
-            errors,
-            status: HttpStatus.CONFLICT,
-            message: 'Invalid Fields',
-          });
+        return res.status(HttpStatus.CONFLICT).json({
+          data: null,
+          errors,
+          status: HttpStatus.CONFLICT,
+          message: 'Invalid Fields',
+        });
       }
 
       const checkUserCollection: firebaseFunctionsTypes = await this.fb({
         collectionName: collections.USER,
       });
-      let isUserExistorNot = await checkUserCollection?.get(payload?.userId);
+      const isUserExistorNot = await checkUserCollection?.get(payload?.userId);
 
       if (isUserExistorNot?.empty) {
-        return res
-          .status(HttpStatus.CONFLICT)
-          .json({
-            data: null,
-            errors: [],
-            messgae: `User Does not exist`,
-            status: HttpStatus.CONFLICT,
-          });
+        return res.status(HttpStatus.CONFLICT).json({
+          data: null,
+          errors: [],
+          messgae: `User Does not exist`,
+          status: HttpStatus.CONFLICT,
+        });
       }
 
       if (isUserExistorNot?.isDeleted) {
