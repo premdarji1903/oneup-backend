@@ -63,14 +63,12 @@ export class UpdateGameController {
 
       // Throw if any errors
       if (errors?.length > 0) {
-        return res
-          .status(HttpStatus.CONFLICT)
-          .json({
-            data: null,
-            errors,
-            status: HttpStatus.CONFLICT,
-            message: 'Invalid Fields',
-          });
+        return res.status(HttpStatus.CONFLICT).json({
+          data: null,
+          errors,
+          status: HttpStatus.CONFLICT,
+          message: 'Invalid Fields',
+        });
       }
 
       const checkGameCollection: firebaseFunctionsTypes = await this.fb({
@@ -79,14 +77,12 @@ export class UpdateGameController {
       let isGameExistorNot = await checkGameCollection?.get(payload?.gameId);
 
       if (isGameExistorNot?.empty) {
-        return res
-          .status(HttpStatus.CONFLICT)
-          .json({
-            data: null,
-            errors: [],
-            messgae: `Hame Does not exist`,
-            status: HttpStatus.CONFLICT,
-          });
+        return res.status(HttpStatus.CONFLICT).json({
+          data: null,
+          errors: [],
+          messgae: `Hame Does not exist`,
+          status: HttpStatus.CONFLICT,
+        });
       }
 
       if (isGameExistorNot?.isDeleted) {

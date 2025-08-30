@@ -6,6 +6,8 @@ export type updateUserTypes = {
   email?: string;
   idCard?: Express.Multer.File;
   updatedAt: Date;
+  password?: string;
+  confirmPassword?: string;
 };
 
 export type upateUserResponse = {
