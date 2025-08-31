@@ -44,6 +44,8 @@ export class CreateEventCommandhandler
         description: payload?.description,
         startDate: payload?.startDate?.trim(),
         endDate: payload?.endDate?.trim(),
+        registrationStartDate: payload?.registrationStartDate?.trim(),
+        registrationEndDate: payload?.registrationEndDate?.trim(),
         isDeleted: false,
         createdAt: new Date(),
         updatedAt: new Date(),

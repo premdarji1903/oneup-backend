@@ -5,6 +5,8 @@ export type CreateEvent = {
   games: string[];
   startDate: string;
   endDate: string;
+  registrationStartDate: string;
+  registrationEndDate: string;
 };
 
 export type CreateEventResponse = {

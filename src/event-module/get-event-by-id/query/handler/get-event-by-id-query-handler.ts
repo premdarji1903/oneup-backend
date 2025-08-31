@@ -94,6 +94,8 @@ export class GetEventByIdQueryHandler
         description: eventData?.description ?? '',
         startDate: eventData?.startDate ?? '',
         endDate: eventData?.endDate ?? '',
+        registrationStartDate: eventData?.registrationStartDate ?? '',
+        registrationEndDate: eventData?.registrationEndDate ?? '',
         games: gamesData,
         eventtypes: eventTypesData,
       };

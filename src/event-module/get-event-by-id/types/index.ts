@@ -14,6 +14,8 @@ export type EventDetails = {
   description: string;
   startDate: string;
   endDate: string;
+  registrationStartDate: string;
+  registrationEndDate: string;
   games: gameDetails[];
   eventtypes: EventTypeDetails[];
 };

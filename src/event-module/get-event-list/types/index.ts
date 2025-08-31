@@ -19,6 +19,8 @@ export type EventDetails = {
   id: string;
   startDate: string;
   endDate: string;
+  registrationStartDate: string;
+  registrationEndDate: string;
   description: string;
   name: string;
 };

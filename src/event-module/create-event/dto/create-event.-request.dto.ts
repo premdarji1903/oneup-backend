@@ -23,4 +23,12 @@ export class CreateEventRequestDto {
   @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   @IsDateString()
   endDate: string;
+
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
+  @IsDateString()
+  registrationStartDate: string;
+
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
+  @IsDateString()
+  registrationEndDate: string;
 }

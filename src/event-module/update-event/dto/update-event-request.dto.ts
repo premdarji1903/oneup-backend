@@ -27,4 +27,14 @@ export class UpdateEventRequestDto {
   @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   @IsDateString()
   endDate: string;
+
+  @IsOptional()
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
+  @IsDateString()
+  registrationStartDate: string;
+
+  @IsOptional()
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
+  @IsDateString()
+  registrationEndDate: string;
 }
