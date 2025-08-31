@@ -36,9 +36,55 @@ export class GetEventStatusCountQueryHandler
       const eventFb: firebaseFunctionsTypes = await this.fb({
         collectionName: collections.EVENT,
       });
-
       const eventCollection = await eventFb.collection();
 
+      const eventTypeFB: firebaseFunctionsTypes = await this.fb({
+        collectionName: collections.EVENTTYPE,
+      });
+      const getEventTypeName = await eventTypeFB.get(eventTypeId);
+
+      if (getEventTypeName?.isDeleted) {
+        return {
+          data: undefined,
+          errors: [],
+          status: HttpStatus.CONFLICT,
+          message: 'Event Type Is Deleted',
+        };
+      }
+
+      // check if the event name is upcoming or not
+      if (
+        getEventTypeName?.eventTypeName
+          ?.toLowerCase()
+          ?.includes(statusEnum.UPCOMING?.toLowerCase())
+      ) {
+        // return the upcoming events
+        let upcomingEvents = await eventCollection
+          .where('isDeleted', '==', false)
+          .orderBy('updatedAt', 'desc')
+          .get();
+
+        upcomingEvents = upcomingEvents?.docs?.length
+          ? upcomingEvents?.docs?.map((data) => {
+              return {
+                id: data?.id,
+                ...data?.data(),
+              };
+            })
+          : [];
+
+        const finalResponse = this.getEventStatusCount(
+          upcomingEvents,
+          statusEnum.UPCOMING,
+        );
+
+        return {
+          data: finalResponse,
+          errors: [],
+          status: HttpStatus.OK,
+          message: 'Event Data Fetched successfully',
+        };
+      }
       let result = await eventCollection
         ?.where('eventTypes', 'array-contains', eventTypeId)
         .where('isDeleted', '==', false)
@@ -64,14 +110,37 @@ export class GetEventStatusCountQueryHandler
     }
   }
 
-  getEventStatusCount(events: any) {
+  getEventStatusCount(events: any, status?: any) {
     const today: Date = new Date();
     today.setHours(0, 0, 0, 0); // normalize today (ignore time)
+
+    if (status === statusEnum.UPCOMING) {
+      const counts: countTypes = {
+        [statusEnum.UPCOMING]: 0,
+      };
+
+      // check if th length is exist or not
+      if (!events?.length) {
+        return counts;
+      }
+
+      events.forEach((event) => {
+        const start: Date = new Date(event.startDate);
+        const end: Date = new Date(event.endDate);
+
+        start.setHours(0, 0, 0, 0);
+        end.setHours(0, 0, 0, 0);
+
+        if (start > today) {
+          counts[statusEnum.UPCOMING]++;
+        }
+      });
+      return counts;
+    }
 
     const counts: countTypes = {
       [statusEnum.COMPLETED]: 0,
       [statusEnum.ONGOING]: 0,
-      [statusEnum.UPCOMING]: 0,
     };
 
     // check if th length is exist or not
@@ -88,8 +157,6 @@ export class GetEventStatusCountQueryHandler
 
       if (end < today) {
         counts[statusEnum.COMPLETED]++;
-      } else if (start > today) {
-        counts[statusEnum.UPCOMING]++;
       } else {
         counts[statusEnum.ONGOING]++;
       }

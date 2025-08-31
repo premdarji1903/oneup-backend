@@ -10,9 +10,9 @@ export type getEventStatusCountResponse = {
 };
 
 export type countTypes = {
-  Completed: number;
-  Ongoing: number;
-  Upcoming: number;
+  Completed?: number;
+  Ongoing?: number;
+  Upcoming?: number;
 };
 
 export enum statusEnum {
