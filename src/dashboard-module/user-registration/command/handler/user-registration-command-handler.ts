@@ -6,7 +6,7 @@ import {
   oneup,
   RoleEnum,
 } from '@oneup/common';
-import { HttpStatus, Logger } from '@nestjs/common';
+import { HttpStatus } from '@nestjs/common';
 import { UserRegistrationResponse } from '../../types';
 
 @CommandHandler(UserRegistrationCommandImpl)
