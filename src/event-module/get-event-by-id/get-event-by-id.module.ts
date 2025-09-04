@@ -9,6 +9,7 @@ import { CommonModule, CommonService } from '@oneup/common';
   imports: [CqrsModule],
   controllers: [GetEventByIdController],
   providers: [GetEventByIdService, ...queryHandler],
+  exports: [GetEventByIdService],
 })
 export class RootGetEventByIdModule {}
 
