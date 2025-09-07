@@ -33,9 +33,6 @@ export class UserRegistrationCommandhandler
         };
       }
 
-      const eventRegistrationFB: firebaseFunctionsTypes = await this.fb({
-        collectionName: collections.EVENT_REGISTRATION,
-      });
       // check if the event exist pr not
       const eventFB: firebaseFunctionsTypes = await this.fb({
         collectionName: collections.EVENT,
@@ -50,6 +47,9 @@ export class UserRegistrationCommandhandler
         };
       }
 
+      const eventRegistrationFB: firebaseFunctionsTypes = await this.fb({
+        collectionName: collections.EVENT_REGISTRATION,
+      });
       const eventRegistrationCollection =
         await eventRegistrationFB.collection();
       const checkIsUserAlreadyRegistered = await eventRegistrationCollection
@@ -72,7 +72,11 @@ export class UserRegistrationCommandhandler
         createdAt: new Date(),
         updatedAt: new Date(),
       };
-      const savedUserEventRegistration = await eventRegistrationFB.create({
+
+      const eventRegistrationFBS: firebaseFunctionsTypes = await this.fb({
+        collectionName: collections.EVENT_REGISTRATION,
+      });
+      const savedUserEventRegistration = await eventRegistrationFBS.create({
         ...finalPayload,
       });
 
