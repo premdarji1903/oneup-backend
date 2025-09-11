@@ -105,6 +105,10 @@ export class GetEventsByStatusQueryHandler
     const finalEvents = events.filter((event) => {
       const start: Date = new Date(event.startDate);
       const end: Date = new Date(event.endDate);
+      const registrationStartDate: Date = new Date(event.registrationStartDate);
+      const registrationEndDate: Date = new Date(event.registrationEndDate);
+      registrationStartDate.setHours(0, 0, 0, 0);
+      registrationEndDate.setHours(0, 0, 0, 0);
 
       start.setHours(0, 0, 0, 0);
       end.setHours(0, 0, 0, 0);
@@ -114,7 +118,7 @@ export class GetEventsByStatusQueryHandler
       } else if (status === statusEnum.UPCOMING?.toUpperCase()) {
         return start > today;
       } else if (status === statusEnum.ONGOING?.toUpperCase()) {
-        return start <= today && end >= today;
+        return registrationStartDate <= today && registrationEndDate >= today;
       }
       return false;
     });

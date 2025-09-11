@@ -151,13 +151,20 @@ export class GetEventStatusCountQueryHandler
     events.forEach((event) => {
       const start: Date = new Date(event.startDate);
       const end: Date = new Date(event.endDate);
+      const registrationStartDate: Date = new Date(event.registrationStartDate);
+      const registrationEndDate: Date = new Date(event.registrationEndDate);
+      registrationStartDate.setHours(0, 0, 0, 0);
+      registrationEndDate.setHours(0, 0, 0, 0);
 
       start.setHours(0, 0, 0, 0);
       end.setHours(0, 0, 0, 0);
 
       if (end < today) {
         counts[statusEnum.COMPLETED]++;
-      } else if (start <= today && end >= today) {
+      } else if (
+        registrationStartDate <= today &&
+        registrationEndDate >= today
+      ) {
         counts[statusEnum.ONGOING]++;
       }
     });
