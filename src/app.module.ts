@@ -7,6 +7,7 @@ import { UserModule } from './user-module/user-module.module';
 import { GameModule } from './game-module/game.module';
 import { EventModule } from './event-module/event-module.module';
 import { DashboardModule } from './dashboard-module/dashboard-module.module';
+import { BedgeModule } from './bedge-module/bedge.module';
 
 @Module({
   controllers: [AppController],
@@ -25,6 +26,7 @@ export class AppModule {
         GameModule.forRootAsync(),
         EventModule.forRootAsync(),
         DashboardModule.forRootAsync(),
+        BedgeModule.forRootAsync(),
       ],
       providers: [CommonService],
     };
