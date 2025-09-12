@@ -1,0 +1,24 @@
+import { DynamicModule, Module } from '@nestjs/common';
+import { UpdateBedgeModule } from './update-bedge/update-bedge.module';
+import { BedgeListModule } from './bedge-list/bedge-list.module';
+import { DeleteBedgeModule } from './delete-bedge/delete-bedge.module';
+import { GetBedgeByIdModule } from './get-bedge-by-id/get-bedge-by-id.module';
+import { CreateBedgeModule } from './create-bedge/create-bedge.module';
+
+@Module({})
+export class RootBedgeModule {}
+
+export class BedgeModule {
+  static async forRootAsync(): Promise<DynamicModule> {
+    return {
+      module: RootBedgeModule,
+      imports: [
+        CreateBedgeModule.forRootAsync(),
+        DeleteBedgeModule.forRootAsync(),
+        UpdateBedgeModule.forRootAsync(),
+        GetBedgeByIdModule.forRootAsync(),
+        BedgeListModule.forRootAsync(),
+      ],
+    };
+  }
+}
