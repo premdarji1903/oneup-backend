@@ -6,24 +6,46 @@ import {
   Res,
   HttpStatus,
   Logger,
+  UseInterceptors,
+  UploadedFile,
 } from '@nestjs/common';
 import { UpdateBedgeService } from './update-bedge.service';
 import { UpdateBedgeRequestDto } from './dto/update-bedge-request.dto';
 import { Response } from 'express';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { convertToDTO, Role, RoleEnum } from '@oneup/common';
 
 @Controller('update-bedge')
 export class UpdateBedgeController {
   constructor(private readonly updateBedgeService: UpdateBedgeService) {}
 
+  @Role({
+    allow: [RoleEnum.ADMIN],
+  })
+  @UseInterceptors(FileInterceptor('logo'))
   @Patch(':id')
   async update(
+    @UploadedFile() logo: Express.Multer.File,
     @Param('id') bedgeId: string,
-    @Body() updateUpdateBedgeDto: UpdateBedgeRequestDto,
+    @Body(convertToDTO(UpdateBedgeRequestDto))
+    updateUpdateBedgeDto: UpdateBedgeRequestDto,
     @Res() res: Response,
   ) {
     try {
+      const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg'];
+
+      // Throw if any errors
+      if (logo && !allowedTypes.includes(logo?.mimetype)) {
+        return res.status(HttpStatus.CONFLICT).json({
+          data: null,
+          errors: ['Bedge must be an image (jpeg/png/jpg)'],
+          status: HttpStatus.CONFLICT,
+          message: 'Invalid Fields',
+        });
+      }
       const response = await this.updateBedgeService.update({
         bedgeId,
+        logo,
         ...updateUpdateBedgeDto,
       });
       return res.status(HttpStatus.CREATED).json(response);
