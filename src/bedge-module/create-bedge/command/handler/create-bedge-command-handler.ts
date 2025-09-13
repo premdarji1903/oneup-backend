@@ -38,7 +38,7 @@ export class CreateBedgeCommandhandler
       }
 
       const finalPayload = {
-        bedgeName: payload?.bedgeName,
+        bedgeName: payload?.bedgeName?.trimStart(),
         isDeleted: false,
         createdAt: new Date(),
         updatedAt: new Date(),

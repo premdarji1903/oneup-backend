@@ -5,27 +5,63 @@ import {
   Res,
   Logger,
   HttpStatus,
+  UseInterceptors,
+  BadRequestException,
+  UploadedFile,
 } from '@nestjs/common';
 import { CreateBedgeService } from './create-bedge.service';
 import { Response } from 'express';
 import { CreateBedgeRequestDto } from './dto/create-bedge-request.dto';
-import { Role, RoleEnum } from '@oneup/common';
+import { convertToDTO, Role, RoleEnum } from '@oneup/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 
 @Controller('create-bedge')
 export class CreateBedgeController {
   constructor(private readonly createBedgeService: CreateBedgeService) {}
 
   @Role({
-    allow: [RoleEnum.USER],
+    allow: [RoleEnum.ADMIN],
   })
   @Post()
+  @UseInterceptors(
+    FileInterceptor('logo', {
+      fileFilter: (req, file, callback) => {
+        const allowedMimeTypes: string[] = [
+          'image/jpeg',
+          'image/png',
+          'image/jpg',
+        ];
+        if (!allowedMimeTypes.includes(file.mimetype)) {
+          return callback(
+            new BadRequestException(
+              'Only JPEG, PNG, or JPG images are allowed',
+            ),
+            false,
+          );
+        }
+        callback(null, true);
+      },
+    }),
+  )
   async create(
-    @Body() createCreateBedgeDto: CreateBedgeRequestDto,
+    @UploadedFile() logo: Express.Multer.File,
+    @Body(convertToDTO(CreateBedgeRequestDto))
+    createCreateBedgeDto: CreateBedgeRequestDto,
     @Res() res: Response,
   ) {
     try {
-      const response =
-        await this.createBedgeService.createBedge(createCreateBedgeDto);
+      if (!logo) {
+        return res.status(HttpStatus.CONFLICT).json({
+          data: null,
+          errors: ['Please Provide Bedge Logo'],
+          status: HttpStatus.CONFLICT,
+          message: 'Invalid Fields',
+        });
+      }
+      const response = await this.createBedgeService.createBedge({
+        logo,
+        ...createCreateBedgeDto,
+      });
       return res.status(HttpStatus.CREATED).json(response);
     } catch (err) {
       Logger.error('Server error', err?.message);

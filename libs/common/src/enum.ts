@@ -12,4 +12,5 @@ export enum collections {
   EVENT = 'Event',
   EVENT_REGISTRATION = 'EventRegistration',
   BEDGE = 'Bedge',
+  USER_BEDGES = 'UserBedges',
 }

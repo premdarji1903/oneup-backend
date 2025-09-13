@@ -1,5 +1,6 @@
 export type CreateBedge = {
   bedgeName: string;
+  logo: Express.Multer.File;
 };
 
 export type CreateBedgeResponse = {
