@@ -6,7 +6,7 @@ import {
   oneup,
   RoleEnum,
 } from '@oneup/common';
-import { HttpStatus } from '@nestjs/common';
+import { HttpStatus, Logger } from '@nestjs/common';
 import { getUserByIdResponse, userDetails } from '../../types';
 
 @QueryHandler(GetUserByIdQueryImpl)
@@ -60,7 +60,7 @@ export class GetUserByIdQueryHandler
         };
       }
       const { dob, userName, playerId, name, address, email, role } = userData;
-      const finalResponse: userDetails = {
+      let finalResponse: userDetails = {
         dob,
         userName,
         playerId,
@@ -70,6 +70,13 @@ export class GetUserByIdQueryHandler
         id,
         role: role === RoleEnum?.ADMIN ? 'ADMIN' : 'USER',
       };
+
+      if (finalResponse?.role === 'USER') {
+        finalResponse = {
+          ...finalResponse,
+          ...(await this.getUserActiveBedge(id)),
+        };
+      }
       return {
         data: finalResponse,
         errors: [],
@@ -83,6 +90,39 @@ export class GetUserByIdQueryHandler
         errors: [err?.message],
         message: `Server Error`,
       };
+    }
+  }
+  async getUserActiveBedge(userId: string) {
+    try {
+      const userBedgeFb: firebaseFunctionsTypes = await this.fb({
+        collectionName: collections.USER_BEDGES,
+      });
+      const userBedgeCollection = await userBedgeFb.collection();
+      let getUserBedgeDetails = await userBedgeCollection
+        .where('userId', '==', userId)
+        .where('isActive', '==', true)
+        .where('isDeleted', '==', false)
+        .get();
+      getUserBedgeDetails = getUserBedgeDetails
+        ? getUserBedgeDetails?.docs[0]?.data()
+        : undefined;
+
+      if (!getUserBedgeDetails) {
+        return { bedgeName: '' };
+      }
+      const bedge: firebaseFunctionsTypes = await this.fb({
+        collectionName: collections.BEDGE,
+      });
+      const getBedgeData = await bedge.get(getUserBedgeDetails?.bedgeId);
+      if (getBedgeData?.isDeleted) {
+        return { bedgeName: '' };
+      }
+      return { bedgeName: getBedgeData?.bedgeName };
+    } catch (err) {
+      Logger.error(
+        'Error occured inside the getUserActiveBedge --->',
+        err?.message,
+      );
     }
   }
 }
