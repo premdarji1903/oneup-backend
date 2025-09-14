@@ -18,4 +18,5 @@ export type userDetails = {
   email: string;
   id: string;
   role: string;
+  bedgeName?: string;
 };
