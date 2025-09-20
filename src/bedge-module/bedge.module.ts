@@ -7,6 +7,7 @@ import { CreateBedgeModule } from './create-bedge/create-bedge.module';
 import { AssignBedgeToUserModule } from './assign-bedge-to-user/assign-bedge-to-user.module';
 import { GetBedgesOfUsersModule } from './get-bedges-of-users/get-bedges-of-users.module';
 import { ActiveBedgeModule } from './active-bedge/active-bedge.module';
+import { RemoveBedgeFromUserModule } from './remove-bedge-from-user/remove-bedge-from-user.module';
 
 @Module({})
 export class RootBedgeModule {}
@@ -24,6 +25,7 @@ export class BedgeModule {
         AssignBedgeToUserModule.forRootAsync(),
         GetBedgesOfUsersModule.forRootAsync(),
         ActiveBedgeModule.forRootAsync(),
+        RemoveBedgeFromUserModule.forRootAsync(),
       ],
     };
   }

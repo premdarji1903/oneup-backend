@@ -41,16 +41,18 @@ export class GetBedgesOfUsersQueryHandler
           });
 
           const getBedge = await bedge.get(data?.bedgeId);
-          return {
-            bedgeId: getBedge?.id,
-            bedgeName: getBedge?.bedgeName,
-            isActive: data?.isActive,
-          };
+          if (!getBedge?.isDeleted) {
+            return {
+              bedgeId: getBedge?.id,
+              bedgeName: getBedge?.bedgeName,
+              isActive: data?.isActive,
+            };
+          }
         }),
       );
 
       return {
-        data: bedgeDetails,
+        data: bedgeDetails?.filter(Boolean),
         errors: [],
         status: HttpStatus.OK,
         message: 'Bedge Data Fetched successfully',
