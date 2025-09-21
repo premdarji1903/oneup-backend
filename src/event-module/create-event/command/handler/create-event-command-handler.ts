@@ -27,6 +27,7 @@ export class CreateEventCommandhandler
       const eventCollection = await eventFb.collection();
       let isEventExistOrNot = await eventCollection
         .where('name', '==', command?.payload?.name)
+        .where('isDeleted', '==', false)
         .get();
       isEventExistOrNot = isEventExistOrNot?.docs[0]?.data();
       if (isEventExistOrNot) {
@@ -49,6 +50,12 @@ export class CreateEventCommandhandler
         isDeleted: false,
         createdAt: new Date(),
         updatedAt: new Date(),
+        isShowName: false,
+        isShowDescription: false,
+        isShowStartDate: false,
+        isShowEndDate: false,
+        isShowRegistrationStartDate: false,
+        isShowRegistrationEndDate: false,
       };
       const savedEvent = await eventFb.create(finalPayload);
       if (!savedEvent) {

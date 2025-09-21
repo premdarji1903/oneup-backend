@@ -18,6 +18,12 @@ export type EventDetails = {
   registrationEndDate: string;
   games: gameDetails[];
   eventtypes: EventTypeDetails[];
+  isShowName: boolean;
+  isShowDescription: boolean;
+  isShowStartDate: boolean;
+  isShowEndDate: boolean;
+  isShowRegistrationStartDate: boolean;
+  isShowRegistrationEndDate: boolean;
 };
 
 type gameDetails = {
