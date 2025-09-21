@@ -9,6 +9,7 @@ import { GetEventByIdModule } from './get-event-by-id/get-event-by-id.module';
 import { DeleteEventModule } from './delete-event/delete-event.module';
 import { EventListModule } from './get-event-list/get-event-list.module';
 import { UpdateEventModule } from './update-event/update-event.module';
+import { AddEventSettingsModule } from './add-event-settings/add-event-settings.module';
 
 @Module({})
 export class RootEventModule {}
@@ -28,6 +29,7 @@ export class EventModule {
         DeleteEventModule.forRootAsync(),
         EventListModule.forRootAsync(),
         UpdateEventModule.forRootAsync(),
+        AddEventSettingsModule.forRootAsync(),
       ],
     };
   }

@@ -98,6 +98,14 @@ export class GetEventByIdQueryHandler
         registrationEndDate: eventData?.registrationEndDate ?? '',
         games: gamesData,
         eventtypes: eventTypesData,
+        isShowName: eventData?.isShowName ?? false,
+        isShowDescription: eventData?.isShowDescription ?? false,
+        isShowStartDate: eventData?.isShowStartDate ?? false,
+        isShowEndDate: eventData?.isShowEndDate ?? false,
+        isShowRegistrationStartDate:
+          eventData?.isShowRegistrationStartDate ?? false,
+        isShowRegistrationEndDate:
+          eventData?.isShowRegistrationEndDate ?? false,
       };
       return {
         data: finalResponse,
