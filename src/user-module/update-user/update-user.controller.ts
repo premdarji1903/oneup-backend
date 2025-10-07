@@ -115,7 +115,7 @@ export class UpdateUserController {
 
       if (
         (payload?.password && typeof payload?.password !== 'string') ||
-        !passwordRegex.test(payload?.password)
+        (payload?.password && !passwordRegex.test(payload?.password))
       ) {
         errors.push(
           'Password must be 6–20 characters and include at least one uppercase letter, one lowercase letter, one number, and one special character',
