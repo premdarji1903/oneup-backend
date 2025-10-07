@@ -74,7 +74,7 @@ export class GetUserByIdQueryHandler
       if (finalResponse?.role === 'USER') {
         finalResponse = {
           ...finalResponse,
-          ...(await this.getUserActiveBedge(id)),
+          bedgeDetails: { ...(await this.getUserActiveBedge(id)) },
         };
       }
       return {
@@ -106,18 +106,29 @@ export class GetUserByIdQueryHandler
       getUserBedgeDetails = getUserBedgeDetails
         ? getUserBedgeDetails?.docs[0]?.data()
         : undefined;
-
       if (!getUserBedgeDetails) {
-        return { bedgeName: '' };
+        return {
+          bedgeName: '',
+          bedgeId: '',
+          isActive: false,
+        };
       }
       const bedge: firebaseFunctionsTypes = await this.fb({
         collectionName: collections.BEDGE,
       });
       const getBedgeData = await bedge.get(getUserBedgeDetails?.bedgeId);
       if (getBedgeData?.isDeleted) {
-        return { bedgeName: '' };
+        return {
+          bedgeName: '',
+          bedgeId: '',
+          isActive: false,
+        };
       }
-      return { bedgeName: getBedgeData?.bedgeName };
+      return {
+        bedgeName: getBedgeData?.bedgeName,
+        bedgeId: getUserBedgeDetails?.bedgeId,
+        isActive: getUserBedgeDetails?.isActive,
+      };
     } catch (err) {
       Logger.error(
         'Error occured inside the getUserActiveBedge --->',
