@@ -78,6 +78,13 @@ export class EventListQueryHandler
             description: data?.description,
             registrationStartDate: data?.registrationStartDate ?? '',
             registrationEndDate: data?.registrationEndDate ?? '',
+            isShowName: data?.isShowName ?? false,
+            isShowDescription: data?.isShowDescription ?? false,
+            isShowStartDate: data?.isShowStartDate ?? false,
+            isShowEndDate: data?.isShowEndDate ?? false,
+            isShowRegistrationStartDate:
+              data?.isShowRegistrationStartDate ?? false,
+            isShowRegistrationEndDate: data?.isShowRegistrationEndDate ?? false,
           };
         });
 
@@ -101,6 +108,13 @@ export class EventListQueryHandler
             description: data?.description,
             registrationStartDate: data?.registrationStartDate ?? '',
             registrationEndDate: data?.registrationEndDate ?? '',
+            isShowName: data?.isShowName ?? false,
+            isShowDescription: data?.isShowDescription ?? false,
+            isShowStartDate: data?.isShowStartDate ?? false,
+            isShowEndDate: data?.isShowEndDate ?? false,
+            isShowRegistrationStartDate:
+              data?.isShowRegistrationStartDate ?? false,
+            isShowRegistrationEndDate: data?.isShowRegistrationEndDate ?? false,
           };
         })
         .filter((Event) =>
@@ -121,6 +135,13 @@ export class EventListQueryHandler
           description: Event?.description,
           registrationStartDate: Event?.registrationStartDate ?? '',
           registrationEndDate: Event?.registrationEndDate ?? '',
+          isShowName: Event?.isShowName ?? false,
+          isShowDescription: Event?.isShowDescription ?? false,
+          isShowStartDate: Event?.isShowStartDate ?? false,
+          isShowEndDate: Event?.isShowEndDate ?? false,
+          isShowRegistrationStartDate:
+            Event?.isShowRegistrationStartDate ?? false,
+          isShowRegistrationEndDate: Event?.isShowRegistrationEndDate ?? false,
         }));
 
       return {

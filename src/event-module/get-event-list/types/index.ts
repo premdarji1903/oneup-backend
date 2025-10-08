@@ -23,4 +23,10 @@ export type EventDetails = {
   registrationEndDate: string;
   description: string;
   name: string;
+  isShowName: boolean;
+  isShowDescription: boolean;
+  isShowStartDate: boolean;
+  isShowEndDate: boolean;
+  isShowRegistrationStartDate: boolean;
+  isShowRegistrationEndDate: boolean;
 };
