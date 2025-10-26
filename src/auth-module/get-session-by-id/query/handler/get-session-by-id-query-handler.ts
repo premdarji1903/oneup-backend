@@ -50,6 +50,7 @@ export class GetSessionByIdQueryHandler
         role,
         token,
         playerId,
+        userId
       } = getSessionDetails;
       const finalResponse = {
         name,
@@ -61,6 +62,7 @@ export class GetSessionByIdQueryHandler
         isAdmin: role === RoleEnum.ADMIN ? true : false,
         token,
         playerId,
+        userId
       };
       return {
         data: finalResponse,
