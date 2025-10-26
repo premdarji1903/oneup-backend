@@ -14,29 +14,30 @@ export class UpdateAddCommandHandler
   }
   async execute(command: UpdateAddCommandImpl): Promise<updateAddsResponse> {
     try {
-      if (command?.payload?.addId) {
-        const { addId, addName, addDescription } = command?.payload;
+      if (command?.payload?.id) {
+        const { id, addName, addDescription } = command?.payload;
         const AddFB: firebaseFunctionsTypes = await this.fb({
           collectionName: collections.ADD,
         });
 
-        const isAddExistOrNot = await AddFB.get(addId);
+        const isAddExistOrNot = await AddFB.get(id);
 
         if (!isAddExistOrNot || isAddExistOrNot?.isDeleted) {
           return {
+            data: id,
             errors: [],
             status: HttpStatus.CONFLICT,
             message: 'Add Not Exist',
           };
         }
         // update the user details
-        const AddUpdated = await AddFB?.update(addId, {
+        const AddUpdated = await AddFB?.update(id, {
           addName,
           addDescription,
         });
-
         if (!AddUpdated) {
           return {
+            data: id,
             errors: [],
             status: HttpStatus.CONFLICT,
             message: 'Add Not Updated',
@@ -44,6 +45,7 @@ export class UpdateAddCommandHandler
         }
 
         return {
+          data: id,
           errors: [],
           status: HttpStatus.OK,
           message: 'Add Updated',
@@ -52,24 +54,43 @@ export class UpdateAddCommandHandler
         const AddFB: firebaseFunctionsTypes = await this.fb({
           collectionName: collections.ADD,
         });
+
+        const addCollection: any = await AddFB.collection();
+
+        let isAddExistOrNot = await addCollection
+          .where('addName', '==', command?.payload?.addName)
+          .get();
+
+        isAddExistOrNot = isAddExistOrNot?.docs[0];
+
+        if (isAddExistOrNot || isAddExistOrNot?.isDeleted) {
+          return {
+            data: '',
+            errors: [],
+            status: HttpStatus.CONFLICT,
+            message: 'Add Already Exist',
+          };
+        }
         const addCreated = await AddFB?.create(command?.payload);
 
         if (!addCreated) {
           return {
+            data: '',
             errors: [],
             status: HttpStatus.CONFLICT,
             message: 'Add Not Updated',
           };
         }
+        return {
+          data: addCreated?.id,
+          errors: [],
+          status: HttpStatus.OK,
+          message: 'Add Updated SuccessFully',
+        };
       }
-
-      return {
-        errors: [],
-        status: HttpStatus.OK,
-        message: 'Add Updated SuccessFully',
-      };
     } catch (err) {
       return {
+        data: '',
         errors: [err?.message],
         status: HttpStatus.INTERNAL_SERVER_ERROR,
         message: 'Server Error',
