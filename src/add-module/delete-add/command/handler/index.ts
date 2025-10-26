@@ -1,3 +1,3 @@
-import { DeleteAddCommandHandler } from './delete-Add-command-handler';
+import { DeleteAddCommandHandler } from './delete-add-command-handler';
 
 export const commandHandler = [DeleteAddCommandHandler];

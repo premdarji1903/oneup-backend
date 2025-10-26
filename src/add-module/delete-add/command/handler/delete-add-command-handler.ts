@@ -23,7 +23,7 @@ export class DeleteAddCommandHandler
         };
       }
       const AddFB: firebaseFunctionsTypes = await this.fb({
-        collectionName: collections.Add,
+        collectionName: collections.ADD,
       });
 
       // get user details

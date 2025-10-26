@@ -1,9 +1,9 @@
 import { DynamicModule, Module } from '@nestjs/common';
-import { GetAddByIdService } from './get-Add-by-id.service';
-import { GetAddByIdController } from './get-Add-by-id.controller';
 import { CommonModule, CommonService } from '@oneup/common';
 import { CqrsModule } from '@nestjs/cqrs';
 import { queryHandler } from './query/handler';
+import { GetAddByIdController } from './get-add-by-id.controller';
+import { GetAddByIdService } from './get-add-by-id.service';
 
 @Module({
   imports: [CqrsModule],

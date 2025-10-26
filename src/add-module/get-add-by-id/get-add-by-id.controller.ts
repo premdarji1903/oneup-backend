@@ -6,7 +6,7 @@ import {
   Param,
   Res,
 } from '@nestjs/common';
-import { GetAddByIdService } from './get-Add-by-id.service';
+import { GetAddByIdService } from './get-add-by-id.service';
 import { Role, RoleEnum } from '@oneup/common';
 import { Response } from 'express';
 

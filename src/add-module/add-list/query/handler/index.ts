@@ -1,3 +1,3 @@
-import { AddListQueryHandler } from './Add-list-query-handler';
+import { AddListQueryHandler } from './add-list-query-handler';
 
 export const queryHandler = [AddListQueryHandler];
