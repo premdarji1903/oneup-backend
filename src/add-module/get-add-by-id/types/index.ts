@@ -1,0 +1,15 @@
+export type getAddByIdTypes = {
+  id: string;
+};
+export type getAddByIdResponse = {
+  errors: string[];
+  status: number;
+  message: string;
+  data: AddDetails;
+};
+
+export type AddDetails = {
+  id: string;
+  addName: string;
+  addDescription: string;
+};

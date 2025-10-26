@@ -8,6 +8,7 @@ import { GameModule } from './game-module/game.module';
 import { EventModule } from './event-module/event-module.module';
 import { DashboardModule } from './dashboard-module/dashboard-module.module';
 import { BedgeModule } from './bedge-module/bedge.module';
+import { AddModuleModule } from './add-module/add-module.module';
 
 @Module({
   controllers: [AppController],
@@ -27,6 +28,7 @@ export class AppModule {
         EventModule.forRootAsync(),
         DashboardModule.forRootAsync(),
         BedgeModule.forRootAsync(),
+        AddModuleModule.forRootAsync(),
       ],
       providers: [CommonService],
     };
