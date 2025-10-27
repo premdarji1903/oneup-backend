@@ -35,6 +35,7 @@ export class UpdateAddCommandHandler
           adName,
           adDescription,
           isActive: isActive?.trim() === 'false' ? false : true,
+          updatedAt: new Date(),
         });
 
         if (!AddUpdated) {
@@ -79,6 +80,8 @@ export class UpdateAddCommandHandler
         const addCreated = await AddFB?.create({
           ...command?.payload,
           isActive,
+          createdAt: new Date(),
+          updatedAt: new Date(),
         });
 
         if (!addCreated) {

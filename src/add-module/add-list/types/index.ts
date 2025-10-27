@@ -16,6 +16,8 @@ export type AddListTypes = {
   AddDetails: AddDetails[];
 };
 export type AddDetails = {
-  AddName: string;
+  adName: string;
+  adDescription: string;
+  isActive: boolean;
   id: string;
 };

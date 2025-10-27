@@ -10,7 +10,7 @@ import { GetAddByIdService } from './get-add-by-id.service';
 import { Role, RoleEnum } from '@oneup/common';
 import { Response } from 'express';
 
-@Controller('Add-by-id')
+@Controller('ad-by-id')
 export class GetAddByIdController {
   constructor(private readonly AddByIdService: GetAddByIdService) {}
 

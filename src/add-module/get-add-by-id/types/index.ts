@@ -10,6 +10,7 @@ export type getAddByIdResponse = {
 
 export type AddDetails = {
   id: string;
-  addName: string;
-  addDescription: string;
+  adName: string;
+  adDescription: string;
+  isActive: boolean;
 };

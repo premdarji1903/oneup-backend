@@ -51,10 +51,7 @@ export class AddListQueryHandler implements IQueryHandler<AddListQueryImpl> {
         collectionName: collections.AD,
       });
       const AddCollection = await AddFb?.collection();
-      const baseQuery = AddCollection.where('isDeleted', '==', false).orderBy(
-        'createdAt',
-        'desc',
-      );
+      const baseQuery = AddCollection.orderBy('createdAt', 'desc');
 
       // If search is empty, use offset + limit directly
       if (!query?.search) {
@@ -70,8 +67,9 @@ export class AddListQueryHandler implements IQueryHandler<AddListQueryImpl> {
           const data = doc.data();
           return {
             id: doc.id,
-            addName: data?.addName,
-            addDescription: data?.addDescription,
+            adName: data?.adName,
+            adDescription: data?.adDescription,
+            isActive: data?.isActive,
           };
         });
 
@@ -104,8 +102,9 @@ export class AddListQueryHandler implements IQueryHandler<AddListQueryImpl> {
         )
         .map((Add) => ({
           id: Add.id,
-          addName: Add?.addName,
-          addDescription: Add?.addDescription,
+          adName: Add?.adName,
+          adDescription: Add?.adDescription,
+          isActive: Add?.isActive,
         }));
 
       return {
