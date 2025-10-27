@@ -27,7 +27,7 @@ export class GetAddByIdQueryHandler
       }
       const { id } = query?.payload;
       const AddFb: firebaseFunctionsTypes = await this.fb({
-        collectionName: collections.ADD,
+        collectionName: collections.AD,
       });
       const AddData = await AddFb?.get(id);
       if (!AddData) {

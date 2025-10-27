@@ -15,7 +15,7 @@ import { convertToDTO, Role, RoleEnum } from '@oneup/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { CreateAddRequestDto } from './dto/create-add-request.dto';
 
-@Controller('create-add')
+@Controller('create-ad')
 export class CreateAddController {
   constructor(private readonly CreateAddService: CreateAddService) {}
 

@@ -11,7 +11,7 @@ import { payloadType } from './types';
 import { Response } from 'express';
 import { AddListService } from './add-list.service';
 
-@Controller('add-list')
+@Controller('ad-list')
 export class AddListController {
   constructor(private readonly AddListService: AddListService) {}
   @Role({

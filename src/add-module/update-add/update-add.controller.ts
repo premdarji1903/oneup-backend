@@ -15,7 +15,7 @@ import { Response } from 'express';
 import { convertToDTO, Role, RoleEnum } from '@oneup/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 
-@Controller('update-add')
+@Controller('update-ad')
 export class UpdateAddController {
   constructor(private readonly updateAddService: UpdateAddService) {}
 

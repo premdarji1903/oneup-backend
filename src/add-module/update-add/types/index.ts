@@ -1,7 +1,8 @@
 export type updateAdds = {
   id?: string;
-  addName?: string;
-  addDescription?: string;
+  adName?: string;
+  adDescription?: string;
+  isActive: string;
 };
 
 export type updateAddsResponse = {

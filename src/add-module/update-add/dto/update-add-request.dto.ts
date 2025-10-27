@@ -7,9 +7,13 @@ export class UpdateAddRequestDto {
 
   @IsString()
   @IsOptional()
-  addName: string;
+  adName: string;
 
   @IsString()
   @IsOptional()
-  addDescription: string;
+  adDescription: string;
+
+  @IsString()
+  @IsOptional()
+  isActive: string;
 }

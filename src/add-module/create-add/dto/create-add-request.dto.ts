@@ -1,11 +1,15 @@
-import { IsNotEmpty, IsString } from 'class-validator';
+import { IsBoolean, IsNotEmpty, IsString } from 'class-validator';
 
 export class CreateAddRequestDto {
   @IsNotEmpty()
   @IsString()
-  addName: string;
+  adName: string;
 
   @IsNotEmpty()
   @IsString()
-  addDescription: string;
+  adDescription: string;
+
+  @IsNotEmpty()
+  @IsBoolean()
+  isActive: boolean;
 }

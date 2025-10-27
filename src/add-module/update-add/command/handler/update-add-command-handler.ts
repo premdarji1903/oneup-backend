@@ -15,9 +15,9 @@ export class UpdateAddCommandHandler
   async execute(command: UpdateAddCommandImpl): Promise<updateAddsResponse> {
     try {
       if (command?.payload?.id) {
-        const { id, addName, addDescription } = command?.payload;
+        const { id, adName, adDescription, isActive } = command?.payload;
         const AddFB: firebaseFunctionsTypes = await this.fb({
-          collectionName: collections.ADD,
+          collectionName: collections.AD,
         });
 
         const isAddExistOrNot = await AddFB.get(id);
@@ -32,9 +32,11 @@ export class UpdateAddCommandHandler
         }
         // update the user details
         const AddUpdated = await AddFB?.update(id, {
-          addName,
-          addDescription,
+          adName,
+          adDescription,
+          isActive: isActive?.trim() === 'false' ? false : true,
         });
+
         if (!AddUpdated) {
           return {
             data: id,
@@ -52,13 +54,13 @@ export class UpdateAddCommandHandler
         };
       } else {
         const AddFB: firebaseFunctionsTypes = await this.fb({
-          collectionName: collections.ADD,
+          collectionName: collections.AD,
         });
 
         const addCollection: any = await AddFB.collection();
 
         let isAddExistOrNot = await addCollection
-          .where('addName', '==', command?.payload?.addName)
+          .where('addName', '==', command?.payload?.adName)
           .get();
 
         isAddExistOrNot = isAddExistOrNot?.docs[0];
@@ -71,7 +73,13 @@ export class UpdateAddCommandHandler
             message: 'Add Already Exist',
           };
         }
-        const addCreated = await AddFB?.create(command?.payload);
+
+        const isActive =
+          command.payload.isActive?.trim() === 'false' ? false : true;
+        const addCreated = await AddFB?.create({
+          ...command?.payload,
+          isActive,
+        });
 
         if (!addCreated) {
           return {

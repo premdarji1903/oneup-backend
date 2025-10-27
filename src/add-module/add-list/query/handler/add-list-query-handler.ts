@@ -48,7 +48,7 @@ export class AddListQueryHandler implements IQueryHandler<AddListQueryImpl> {
     try {
       let finalResponse;
       const AddFb: firebaseFunctionsTypes = await this.fb({
-        collectionName: collections.ADD,
+        collectionName: collections.AD,
       });
       const AddCollection = await AddFb?.collection();
       const baseQuery = AddCollection.where('isDeleted', '==', false).orderBy(

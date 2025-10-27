@@ -1,6 +1,7 @@
 export type CreateAdd = {
-  addName: string;
-  addDescription: string;
+  adName: string;
+  adDescription: string;
+  isActive: boolean;
   image: Express.Multer.File;
 };
 

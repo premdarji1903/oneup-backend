@@ -18,13 +18,13 @@ export class CreateAddCommandhandler
     try {
       const { payload } = command;
       const AddFb: firebaseFunctionsTypes = await this.fb({
-        collectionName: collections.ADD,
+        collectionName: collections.AD,
       });
       const AddCollection = await AddFb.collection();
       let isAddExistOrNot = await AddCollection.where(
-        'addName',
+        'adName',
         '==',
-        payload?.addName,
+        payload?.adName,
       )
         .where('isDeleted', '==', false)
         .get();
@@ -38,8 +38,9 @@ export class CreateAddCommandhandler
       }
 
       const finalPayload = {
-        addName: payload?.addName?.trimStart(),
-        addDescription: payload?.addDescription?.trimStart(),
+        adName: payload?.adName?.trimStart(),
+        adDescription: payload?.adDescription?.trimStart(),
+        isActive: payload?.isActive,
         isDeleted: false,
         createdAt: new Date(),
         updatedAt: new Date(),
@@ -50,7 +51,7 @@ export class CreateAddCommandhandler
           data: '',
           errors: [],
           status: HttpStatus.CONFLICT,
-          message: 'Add is not created',
+          message: 'Ad is not created',
         };
       }
 
@@ -58,7 +59,7 @@ export class CreateAddCommandhandler
         errors: [],
         status: HttpStatus.CREATED,
         data: savedAdd?.id,
-        message: 'Add Created successfully',
+        message: 'Ad Created successfully',
       };
     } catch (err) {
       return {
