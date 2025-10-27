@@ -60,7 +60,7 @@ export class UpdateAddCommandHandler
         const addCollection: any = await AddFB.collection();
 
         let isAddExistOrNot = await addCollection
-          .where('addName', '==', command?.payload?.adName)
+          .where('adName', '==', command?.payload?.adName)
           .get();
 
         isAddExistOrNot = isAddExistOrNot?.docs[0];
