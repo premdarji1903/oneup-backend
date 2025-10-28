@@ -1,5 +1,5 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
-import { HttpStatus } from '@nestjs/common';
+import { HttpStatus, Logger } from '@nestjs/common';
 import { collections, firebaseFunctionsTypes, oneup } from '@oneup/common';
 import { UpdateAddCommandImpl } from '../impl';
 import { updateAddsResponse } from '../../types';
@@ -29,6 +29,12 @@ export class UpdateAddCommandHandler
             status: HttpStatus.CONFLICT,
             message: 'Add Not Exist',
           };
+        }
+
+        // check if Ad Deleted Or Not
+
+        if (adName === '' && adDescription === '' && isActive === '') {
+          return await this.deleteAd(id);
         }
         // update the user details
         const AddUpdated = await AddFB?.update(id, {
@@ -106,6 +112,24 @@ export class UpdateAddCommandHandler
         status: HttpStatus.INTERNAL_SERVER_ERROR,
         message: 'Server Error',
       };
+    }
+  }
+
+  async deleteAd(id: string): Promise<updateAddsResponse> {
+    try {
+      const AddFB: firebaseFunctionsTypes = await this.fb({
+        collectionName: collections.AD,
+      });
+
+      const isAddExistOrNot = await AddFB.delete(id);
+      return {
+        data: isAddExistOrNot?.id,
+        errors: [],
+        status: HttpStatus.OK,
+        message: 'Add Deleted SuccessFully',
+      };
+    } catch (err) {
+      Logger.error('Error deleting ad:', err);
     }
   }
 }
