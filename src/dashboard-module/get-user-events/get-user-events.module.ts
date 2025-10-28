@@ -11,6 +11,7 @@ import { GetEventByIdService } from 'src/event-module/get-event-by-id/get-event-
   imports: [CqrsModule],
   controllers: [GetUserEventsController],
   providers: [GetUserEventsService, ...queryHandler, GetEventByIdService],
+  exports: [GetUserEventsService],
 })
 export class RootGetUserEventsModule {}
 

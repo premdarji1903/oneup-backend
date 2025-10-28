@@ -95,7 +95,9 @@ export class EventTypeListQueryHandler
           };
         })
         .filter((EventType) =>
-          EventType?.name?.toLowerCase().includes(query?.search?.toLowerCase()),
+          EventType?.eventTypeName
+            ?.toLowerCase()
+            .includes(query?.search?.toLowerCase()),
         );
       const totalCount = allMatchedUsers?.length;
       // Apply offset + pagination in memory

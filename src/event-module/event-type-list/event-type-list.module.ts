@@ -9,6 +9,7 @@ import { queryHandler } from './query/handler';
   imports: [CqrsModule],
   controllers: [EventTypeListController],
   providers: [EventTypeListService, ...queryHandler],
+  exports: [EventTypeListService],
 })
 export class RootEventTypeListModule {}
 
