@@ -43,7 +43,7 @@ export class RoleGuards implements CanActivate {
         collectionName: collections.SESSION,
       });
       const sessionCollection = await sessionFb.collection();
-      let isTokenExistOrNot = await sessionCollection
+      const isTokenExistOrNot = await sessionCollection
         .where('token', '==', token)
         .get();
 

@@ -1,6 +1,7 @@
 export type LoginRequestType = {
   playerId: string;
   password: string;
+  token?: string;
 };
 
 export type LoginResponseType = {

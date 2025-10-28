@@ -4,6 +4,7 @@ import {
   CommonService,
   firebaseFunctionsTypes,
   oneup,
+  RoleEnum,
 } from '@oneup/common';
 import { HttpStatus, Logger } from '@nestjs/common';
 import { LoginCommandImpl } from '../impl';
@@ -34,7 +35,7 @@ export class LoginCommandHandler implements ICommandHandler<LoginCommandImpl> {
         .get();
       getUserDetailsByPlayerId = getUserDetailsByPlayerId?.docs[0];
 
-      const userDetails = getUserDetailsByPlayerId
+      let userDetails = getUserDetailsByPlayerId
         ? {
             userId: getUserDetailsByPlayerId?.id,
             ...getUserDetailsByPlayerId.data(),
@@ -48,6 +49,16 @@ export class LoginCommandHandler implements ICommandHandler<LoginCommandImpl> {
           message: 'PlayerId Does Not Exist',
         };
       }
+      if (userDetails?.role === RoleEnum.USER) {
+        userDetails = {
+          ...userDetails,
+          token: command?.payload?.token ?? '',
+        };
+      }
+
+      userDetails = {
+        ...userDetails,
+      };
       // check if the password is match or not
       const isPasswordCorrectOrnot: boolean = await bcrypt?.compare(
         password,
@@ -66,6 +77,9 @@ export class LoginCommandHandler implements ICommandHandler<LoginCommandImpl> {
       const generateUID = this.commonService.generateUID(32);
       // stores the token into the session collection
       await this.savedToken(userDetails, generateUID);
+
+      // Store FCM Tokens
+      await this.savefcmToken(userDetails);
 
       return {
         data: generateUID,
@@ -115,7 +129,19 @@ export class LoginCommandHandler implements ICommandHandler<LoginCommandImpl> {
         Logger.log(`Session Deleted--> ${element}`);
       });
     } catch (err) {
-      Logger.error('Error occured while removing the session');
+      Logger.error('Error occured while removing the session', err?.message);
+    }
+  }
+
+  async savefcmToken(userDetails: any) {
+    try {
+      const userFb: firebaseFunctionsTypes = await this.fb({
+        collectionName: collections.USER,
+      });
+      await userFb.update(userDetails?.userId, { token: userDetails?.token });
+      Logger.log('Token Updated generated ');
+    } catch (err) {
+      Logger.error('Error occured while saved token--->', err?.message);
     }
   }
 }

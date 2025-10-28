@@ -1,5 +1,10 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
-import { collections, firebaseFunctionsTypes, oneup } from '@oneup/common';
+import {
+  collections,
+  firebaseFunctionsTypes,
+  oneup,
+  RoleEnum,
+} from '@oneup/common';
 import { HttpStatus, Logger } from '@nestjs/common';
 import { LogOutCommandImpl } from '../impl';
 import { logoutResponsetype } from '../../types';
@@ -25,6 +30,18 @@ export class LogOutCommandHandler
       let getSessionByid = await sessionCollection
         .where('token', '==', id)
         .get();
+
+      const sessionData = getSessionByid?.docs[0]?.data();
+
+      if (sessionData.role === RoleEnum.USER) {
+        const userFB: firebaseFunctionsTypes = await this.fb({
+          collectionName: collections.USER,
+        });
+
+        await userFB.update(sessionData?.userId, { token: '' });
+        Logger.log('Token Removed successfully for logout');
+      }
+
       getSessionByid = getSessionByid?.docs[0]?.id;
 
       if (!getSessionByid) {

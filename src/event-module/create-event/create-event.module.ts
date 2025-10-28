@@ -1,7 +1,11 @@
 import { DynamicModule, Module } from '@nestjs/common';
 import { CreateEventService } from './create-event.service';
 import { CreateEventController } from './create-event.controller';
-import { CommonModule, CommonService } from '@oneup/common';
+import {
+  CommonModule,
+  CommonService,
+  FirebaseConfigService,
+} from '@oneup/common';
 import { CqrsModule } from '@nestjs/cqrs';
 import { commandHandler } from './command/handler';
 import { SendEventNotificationService } from './send-event-notification/send-event-notification.service';
@@ -13,6 +17,7 @@ import { SendEventNotificationService } from './send-event-notification/send-eve
     CreateEventService,
     ...commandHandler,
     SendEventNotificationService,
+    FirebaseConfigService,
   ],
 })
 export class RootCreateEventModule {}

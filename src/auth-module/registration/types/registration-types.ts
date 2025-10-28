@@ -14,4 +14,5 @@ export type createUserPayload = {
   createdAt?: Date;
   updatedAt?: Date;
   role?: number;
+  token?: string;
 };

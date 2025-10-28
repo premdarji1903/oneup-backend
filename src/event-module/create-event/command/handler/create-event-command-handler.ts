@@ -1,5 +1,10 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
-import { collections, firebaseFunctionsTypes, oneup } from '@oneup/common';
+import {
+  collections,
+  FirebaseConfigService,
+  firebaseFunctionsTypes,
+  oneup,
+} from '@oneup/common';
 import { CreateEventCommandImpl } from '../impl';
 import { HttpStatus } from '@nestjs/common';
 import { CreateEventResponse } from '../../types';
@@ -11,6 +16,7 @@ export class CreateEventCommandhandler
 {
   constructor(
     private readonly sendEventNotificationService: SendEventNotificationService,
+    private readonly firebaseConfigService: FirebaseConfigService,
   ) {}
 
   @oneup()
@@ -71,6 +77,12 @@ export class CreateEventCommandhandler
         finalPayload.startDate,
         finalPayload?.endDate,
       );
+
+      await this.firebaseConfigService.sendNotification({
+        type: collections.EVENT,
+        title: '📢 New Event Announcement',
+        body: `We’re thrilled to invite you to our upcoming event: ${payload?.name}`,
+      });
       return {
         errors: [],
         status: HttpStatus.CREATED,

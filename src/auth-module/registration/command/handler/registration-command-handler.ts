@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import {
   collections,
@@ -50,6 +51,7 @@ export class RegistrationCommandHandler
         confirmPassword: password,
         role: RoleEnum.USER,
         username: rest?.username?.toLowerCase(),
+        token: '',
       };
       const savedUserData = await userCollection.create({ ...finalPayload });
       // generate otp

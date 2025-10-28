@@ -1,17 +1,19 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
-import { collections, firebaseFunctionsTypes, oneup } from '@oneup/common';
+import {
+  collections,
+  FirebaseConfigService,
+  firebaseFunctionsTypes,
+  oneup,
+} from '@oneup/common';
 import { HttpStatus, Logger } from '@nestjs/common';
 import { AssignBedgedToUserCommandImpl } from '../impl';
-import {
-  AssignBedgesToUserRequest,
-  AssignBedgesToUserResponse,
-} from '../../types';
+import { AssignBedgesToUserResponse } from '../../types';
 
 @CommandHandler(AssignBedgedToUserCommandImpl)
 export class AssignBedgedToUserCommandHandler
   implements ICommandHandler<AssignBedgedToUserCommandImpl>
 {
-  constructor() {}
+  constructor(private readonly firebaseConfigService: FirebaseConfigService) {}
 
   @oneup()
   async fb({ ...options }: any): Promise<any> {
@@ -82,6 +84,14 @@ export class AssignBedgedToUserCommandHandler
           });
           // store in the bedge user collection
           await userBedgesFbs.create(userBedgePayload);
+
+          await this.firebaseConfigService.sendNotification({
+            type: collections.BEDGE,
+            userId: payload?.userId,
+            title: '📢 New Bedge Assign',
+            body: `📢 New Bedge Assign`,
+          });
+
           Logger.log(`Bedge ${data} Assing to the user `);
         }
       }
@@ -96,33 +106,6 @@ export class AssignBedgedToUserCommandHandler
         errors: [err?.message],
         message: `Server Error`,
       };
-    }
-  }
-  async checkBedgesAlreadyExistOrnot(payload: AssignBedgesToUserRequest) {
-    try {
-      const { userId, bedges } = payload;
-      const userBedgesFb: firebaseFunctionsTypes = await this.fb({
-        collectionName: collections.USER_BEDGES,
-      });
-      const userBedgesCollection = await userBedgesFb.collection();
-      bedges.forEach(async (data) => {
-        let checkIfBedgeAlreadyExist = await userBedgesCollection
-          .where('userId', '==', userId)
-          .where('bedgeId', '==', data)
-          .where('isDeleted', '==', false);
-        checkIfBedgeAlreadyExist = checkIfBedgeAlreadyExist?.docs?.map((data) =>
-          data?.data(),
-        );
-        if (checkIfBedgeAlreadyExist?.length) {
-          return true;
-        }
-        return false;
-      });
-    } catch (err) {
-      Logger.error(
-        'Error occured inside the checkBedgesAlreadyExistOrnot--->',
-        err?.message,
-      );
     }
   }
 }
