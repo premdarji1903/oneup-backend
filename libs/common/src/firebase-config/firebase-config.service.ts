@@ -117,7 +117,10 @@ export class FirebaseConfigService {
         this.getCollection(collections.USER);
 
         const userData: any = await this.get(option?.userId);
-
+        if (userData?.token == '') {
+          Logger.log('No Token Found ');
+          return;
+        }
         const message = {
           notification: {
             title: option?.title,

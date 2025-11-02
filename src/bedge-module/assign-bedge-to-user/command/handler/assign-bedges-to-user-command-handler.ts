@@ -65,11 +65,11 @@ export class AssignBedgedToUserCommandHandler
           data?.data(),
         );
         if (checkIfBedgeAlreadyExist?.length) {
-          return {
-            errors: [],
-            status: HttpStatus.CONFLICT,
-            message: `Bedge ${data} is Already Assing To The User ${payload?.userId}`,
-          };
+          // return {
+          //   errors: [],
+          //   status: HttpStatus.CONFLICT,
+          //   message: `Bedge ${data} is Already Assing To The User ${payload?.userId}`,
+          // };
         } else {
           const userBedgePayload = {
             bedgeId: data,
@@ -85,11 +85,13 @@ export class AssignBedgedToUserCommandHandler
           // store in the bedge user collection
           await userBedgesFbs.create(userBedgePayload);
 
+          const getBedgeDetails = await this.getBedgeById(data);
+
           await this.firebaseConfigService.sendNotification({
             type: collections.BEDGE,
             userId: payload?.userId,
-            title: '📢 New Bedge Assign',
-            body: `📢 New Bedge Assign`,
+            title: '🏅 New Badge Earned!',
+            body: `Congratulations! You've just been awarded the "${getBedgeDetails.bedgeName}" badge. Keep up the great work!`,
           });
 
           Logger.log(`Bedge ${data} Assing to the user `);
@@ -106,6 +108,18 @@ export class AssignBedgedToUserCommandHandler
         errors: [err?.message],
         message: `Server Error`,
       };
+    }
+  }
+
+  async getBedgeById(bedgeId: string) {
+    try {
+      const bedgeFB: firebaseFunctionsTypes = await this.fb({
+        collectionName: collections.BEDGE,
+      });
+      const getBedgeDetails = await bedgeFB.get(bedgeId);
+      return getBedgeDetails;
+    } catch (err) {
+      Logger.log('Error Occured While Fetching Bedge By Id -->', err?.message);
     }
   }
 }
