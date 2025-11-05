@@ -23,6 +23,7 @@ export class LoginCommandHandler implements ICommandHandler<LoginCommandImpl> {
 
   async execute(command: LoginCommandImpl): Promise<LoginResponseType> {
     try {
+      console.log('payload inside the login command handler', command?.payload);
       const { playerId, password } = command?.payload;
       const userfb: firebaseFunctionsTypes = await this.fb({
         collectionName: collections.USER,
