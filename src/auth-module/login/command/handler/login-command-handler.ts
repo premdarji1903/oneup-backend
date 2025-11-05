@@ -135,6 +135,7 @@ export class LoginCommandHandler implements ICommandHandler<LoginCommandImpl> {
 
   async savefcmToken(userDetails: any) {
     try {
+      console.log('userDetails inside the login', userDetails);
       const userFb: firebaseFunctionsTypes = await this.fb({
         collectionName: collections.USER,
       });

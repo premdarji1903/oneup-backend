@@ -65,11 +65,11 @@ export class AssignBedgedToUserCommandHandler
           data?.data(),
         );
         if (checkIfBedgeAlreadyExist?.length) {
-          // return {
-          //   errors: [],
-          //   status: HttpStatus.CONFLICT,
-          //   message: `Bedge ${data} is Already Assing To The User ${payload?.userId}`,
-          // };
+          return {
+            errors: [],
+            status: HttpStatus.CONFLICT,
+            message: `Bedge ${data} is Already Assing To The User ${payload?.userId}`,
+          };
         } else {
           const userBedgePayload = {
             bedgeId: data,
