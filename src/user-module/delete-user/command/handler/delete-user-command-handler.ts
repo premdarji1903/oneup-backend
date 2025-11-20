@@ -1,6 +1,11 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { DeleteUserCommandImpl } from '../impl';
-import { collections, firebaseFunctionsTypes, oneup } from '@oneup/common';
+import {
+  collections,
+  FirebaseConfigService,
+  firebaseFunctionsTypes,
+  oneup,
+} from '@oneup/common';
 import { HttpStatus, Logger } from '@nestjs/common';
 import { DeleteUserResponse } from '../../types';
 
@@ -8,6 +13,7 @@ import { DeleteUserResponse } from '../../types';
 export class DeleteUserCommandHandler
   implements ICommandHandler<DeleteUserCommandImpl>
 {
+  constructor(private readonly firebaseConfigService: FirebaseConfigService) {}
   @oneup()
   async fb({ ...options }: any): Promise<any> {
     return options.return(options);
@@ -53,8 +59,13 @@ export class DeleteUserCommandHandler
           message: 'User Already Deleted',
         };
       }
+
+      if (getUserDetails?.image) {
+        // delete the user image from the bucket
+        await this.firebaseConfigService.deleteFileByUrl(getUserDetails?.image);
+      }
       // update the user details
-      const userUpdated = await userFb?.update(id, { isDeleted: true });
+      const userUpdated = await userFb?.delete(id);
 
       if (!userUpdated) {
         return {
@@ -92,8 +103,8 @@ export class DeleteUserCommandHandler
         await sessionFb.delete(element);
         Logger.log(`Session Deleted--> ${element}`);
       });
-    } catch (err) {
-      Logger.error('Error occured while removing the session');
+    } catch (err: any) {
+      Logger.error('Error occured while removing the session', err?.message);
     }
   }
 }

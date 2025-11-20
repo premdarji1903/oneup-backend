@@ -59,7 +59,8 @@ export class GetUserByIdQueryHandler
           message: 'User Does not Completed The Registration',
         };
       }
-      const { dob, userName, playerId, name, address, email, role } = userData;
+      const { dob, userName, playerId, name, address, email, role, image } =
+        userData;
       let finalResponse: userDetails = {
         dob,
         userName,
@@ -69,6 +70,7 @@ export class GetUserByIdQueryHandler
         email,
         id,
         role: role === RoleEnum?.ADMIN ? 'ADMIN' : 'USER',
+        image,
       };
 
       if (finalResponse?.role === 'USER') {

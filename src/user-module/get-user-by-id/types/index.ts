@@ -19,6 +19,7 @@ export type userDetails = {
   id: string;
   role: string;
   bedgeDetails?: BedgeDetails;
+  image?: string;
 };
 
 type BedgeDetails = {

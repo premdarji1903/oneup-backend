@@ -57,6 +57,10 @@ export class RegistrationController {
   ) {
     try {
       const errors: string[] = [];
+
+      if (idCard.size > 1 * 1024 * 1024) {
+        errors.push('Image size must be less than 1 MB');
+      }
       // trim the values
       payload.username = payload?.username?.trim();
       payload.email = payload?.email?.trim();

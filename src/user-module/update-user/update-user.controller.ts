@@ -44,7 +44,9 @@ export class UpdateUserController {
     try {
       const errors: string[] = [];
 
-      // trim the values
+      if (idCard && idCard.size > 1 * 1024 * 1024) {
+        errors.push('Image size must be less than 1 MB');
+      }
 
       if (payload?.address) {
         payload.address = payload?.address?.trimStart();

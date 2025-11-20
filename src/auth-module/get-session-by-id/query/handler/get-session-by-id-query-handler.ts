@@ -51,6 +51,7 @@ export class GetSessionByIdQueryHandler
         token,
         playerId,
         userId,
+        image,
       } = getSessionDetails;
       const finalResponse = {
         name,
@@ -63,6 +64,7 @@ export class GetSessionByIdQueryHandler
         token,
         playerId,
         userId,
+        image,
       };
       return {
         data: finalResponse,

@@ -8,6 +8,7 @@ export type updateUserTypes = {
   updatedAt: Date;
   password?: string;
   confirmPassword?: string;
+  image?: string;
 };
 
 export type upateUserResponse = {

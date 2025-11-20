@@ -3,6 +3,7 @@ import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import {
   collections,
   CommonService,
+  FirebaseConfigService,
   firebaseFunctionsTypes,
   oneup,
   RoleEnum,
@@ -20,7 +21,10 @@ export class RegistrationCommandHandler
   implements ICommandHandler<RegistrationCommandImpl>
 {
   private readonly sendEmail: EmailConfigurationService;
-  constructor(private readonly commonService: CommonService) {
+  constructor(
+    private readonly commonService: CommonService,
+    private readonly firebaseConfigService: FirebaseConfigService,
+  ) {
     this.sendEmail = this.commonService.getEmailService();
   }
 
@@ -35,6 +39,11 @@ export class RegistrationCommandHandler
         collectionName: collections.USER,
       });
       const { idCard, confirmPassword, ...rest } = command?.payload;
+      const image = await this.firebaseConfigService.uploadImage(
+        idCard,
+        'identity',
+      );
+
       // logic to save file
       const password: string = await bcrypt.hash(rest?.password, 10);
       // final payload to inster in the data
@@ -52,6 +61,7 @@ export class RegistrationCommandHandler
         role: RoleEnum.USER,
         username: rest?.username?.toLowerCase(),
         token: '',
+        image,
       };
       const savedUserData = await userCollection.create({ ...finalPayload });
       // generate otp

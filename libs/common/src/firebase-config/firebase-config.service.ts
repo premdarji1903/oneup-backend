@@ -2,7 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import * as admin from 'firebase-admin';
 import { ConfigService } from '@nestjs/config';
 import { collections, RoleEnum } from '../enum';
-
+import { v4 as uuid } from 'uuid';
 @Injectable()
 export class FirebaseConfigService {
   readonly firebase?: admin.firestore.Firestore;
@@ -11,6 +11,7 @@ export class FirebaseConfigService {
     admin.firestore.DocumentData
   >;
   getCollection: (collectionName: string) => void;
+  private storage: any;
 
   constructor(private configService?: ConfigService) {
     if (!admin.apps.length) {
@@ -28,6 +29,10 @@ export class FirebaseConfigService {
     }
     this.firebase = admin.firestore();
 
+    this.storage = admin.storage();
+    this.storage = this.storage.bucket(
+      this.configService.get<string>('FIREBASE_BUCKET_NAME'),
+    );
     this.getCollection = (collectionName: string) => {
       this.collection = this.firebase.collection(collectionName);
     };
@@ -148,6 +153,67 @@ export class FirebaseConfigService {
         'Error occured inside the sendNotification --->',
         err?.message,
       );
+    }
+  }
+
+  async uploadImage(
+    file: Express.Multer.File,
+    folder: string = 'uploads',
+  ): Promise<string> {
+    const filename = `${folder}/${Date.now()}-${file.originalname}`;
+    const uuidToken = uuid();
+
+    const blob = this.storage.file(filename);
+    const blobStream = blob.createWriteStream({
+      metadata: {
+        contentType: file.mimetype,
+        metadata: {
+          firebaseStorageDownloadTokens: uuidToken,
+        },
+      },
+    });
+
+    return new Promise((resolve, reject) => {
+      blobStream.on('error', (err) => reject(err));
+
+      blobStream.on('finish', () => {
+        const url = `https://firebasestorage.googleapis.com/v0/b/${this.configService.get<string>('FIREBASE_BUCKET_NAME')}/o/${encodeURIComponent(
+          filename,
+        )}?alt=media&token=${uuidToken}`;
+
+        resolve(url);
+      });
+
+      blobStream.end(file.buffer);
+    });
+  }
+
+  async deleteFileByUrl(fileUrl: string): Promise<void> {
+    try {
+      // Extract bucket name
+      const bucketMatch = fileUrl.match(/\/b\/([^/]+)\//);
+      const bucketName = bucketMatch ? bucketMatch[1] : null;
+
+      if (!bucketName) {
+        throw new Error('Invalid file URL: Bucket not found');
+      }
+
+      // Extract file path
+      const pathMatch = fileUrl.match(/\/o\/(.+)\?alt=media/);
+      const filePath = pathMatch ? decodeURIComponent(pathMatch[1]) : null;
+
+      if (!filePath) {
+        throw new Error('Invalid file URL: File path not found');
+      }
+
+      const file = this.storage.file(filePath);
+
+      await file.delete();
+
+      console.log(`Deleted file: ${filePath} from bucket: ${bucketName}`);
+    } catch (error) {
+      console.error('Delete Error:', error);
+      throw error;
     }
   }
 }
