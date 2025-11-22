@@ -1,6 +1,11 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
-import { collections, firebaseFunctionsTypes, oneup } from '@oneup/common';
+import {
+  collections,
+  FirebaseConfigService,
+  firebaseFunctionsTypes,
+  oneup,
+} from '@oneup/common';
 import { HttpStatus } from '@nestjs/common';
 import { CreateGameCommandImpl } from '../impl';
 
@@ -8,7 +13,7 @@ import { CreateGameCommandImpl } from '../impl';
 export class CreateGameCommandHandler
   implements ICommandHandler<CreateGameCommandImpl>
 {
-  constructor() {}
+  constructor(private readonly firebaseConfigService: FirebaseConfigService) {}
 
   @oneup()
   async fb({ ...options }: any): Promise<any> {
@@ -36,9 +41,13 @@ export class CreateGameCommandHandler
       }
 
       const { logo, ...rest } = payload;
-
+      const image = await this.firebaseConfigService.uploadImage(
+        logo,
+        'game-logo',
+      );
       payload = {
         ...rest,
+        image,
         name: payload?.name,
         isDeleted: false,
         status: rest?.status,

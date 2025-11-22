@@ -87,7 +87,7 @@ export class GameListQueryHandler
             id: doc.id,
             name: data?.name,
             description: data.description,
-            logo: data.logo,
+            image: data.image,
             status: data.status,
           };
         });
@@ -108,7 +108,7 @@ export class GameListQueryHandler
             id: doc.id,
             name: data?.name,
             description: data.description,
-            logo: data.logo,
+            image: data.image,
             status: data.status,
           };
         })
@@ -126,7 +126,7 @@ export class GameListQueryHandler
           id: game.id,
           name: game?.name,
           description: game.description,
-          logo: game.logo,
+          image: game.image,
           status: game.status,
         }));
 

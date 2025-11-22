@@ -3,12 +3,16 @@ import { UpdateAddService } from './update-add.service';
 import { UpdateAddController } from './update-add.controller';
 import { commandHandler } from './command/handler';
 import { CqrsModule } from '@nestjs/cqrs';
-import { CommonModule, CommonService } from '@oneup/common';
+import {
+  CommonModule,
+  CommonService,
+  FirebaseConfigService,
+} from '@oneup/common';
 
 @Module({
   imports: [CqrsModule],
   controllers: [UpdateAddController],
-  providers: [UpdateAddService, ...commandHandler],
+  providers: [UpdateAddService, ...commandHandler, FirebaseConfigService],
 })
 export class RootUpdateAddModule {}
 

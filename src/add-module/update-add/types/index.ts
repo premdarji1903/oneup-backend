@@ -3,6 +3,7 @@ export type updateAdds = {
   adName?: string;
   adDescription?: string;
   isActive: string;
+  image: any;
 };
 
 export type updateAddsResponse = {

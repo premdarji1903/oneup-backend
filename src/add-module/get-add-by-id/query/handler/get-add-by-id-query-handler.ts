@@ -47,12 +47,13 @@ export class GetAddByIdQueryHandler
         };
       }
 
-      const { adName, adDescription, isActive } = AddData;
+      const { adName, adDescription, isActive, image } = AddData;
       const finalResponse: AddDetails = {
         adName,
         adDescription,
         id,
         isActive,
+        image,
       };
       return {
         data: finalResponse,

@@ -1,14 +1,18 @@
 import { DynamicModule, Module } from '@nestjs/common';
 import { UpdateGameService } from './update-game.service';
 import { UpdateGameController } from './update-game.controller';
-import { CommonModule, CommonService } from '@oneup/common';
+import {
+  CommonModule,
+  CommonService,
+  FirebaseConfigService,
+} from '@oneup/common';
 import { CqrsModule } from '@nestjs/cqrs';
 import { commandHandler } from './command/handler';
 
 @Module({
   imports: [CqrsModule],
   controllers: [UpdateGameController],
-  providers: [UpdateGameService, ...commandHandler],
+  providers: [UpdateGameService, ...commandHandler, FirebaseConfigService],
 })
 export class RootUpdateGameModule {}
 

@@ -70,6 +70,7 @@ export class AddListQueryHandler implements IQueryHandler<AddListQueryImpl> {
             adName: data?.adName,
             adDescription: data?.adDescription,
             isActive: data?.isActive,
+            image: data?.image,
           };
         });
 
@@ -88,6 +89,7 @@ export class AddListQueryHandler implements IQueryHandler<AddListQueryImpl> {
           return {
             id: doc.id,
             AddName: data?.AddName,
+            image: data?.image,
           };
         })
         .filter((Add) =>
@@ -105,6 +107,7 @@ export class AddListQueryHandler implements IQueryHandler<AddListQueryImpl> {
           adName: Add?.adName,
           adDescription: Add?.adDescription,
           isActive: Add?.isActive,
+          image: Add?.image,
         }));
 
       return {

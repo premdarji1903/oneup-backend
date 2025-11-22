@@ -1,6 +1,11 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { HttpStatus } from '@nestjs/common';
-import { collections, firebaseFunctionsTypes, oneup } from '@oneup/common';
+import {
+  collections,
+  FirebaseConfigService,
+  firebaseFunctionsTypes,
+  oneup,
+} from '@oneup/common';
 import { UpdateBedgeCommandImpl } from '../impl';
 import { updateBedgesResponse } from '../../types';
 
@@ -8,6 +13,7 @@ import { updateBedgesResponse } from '../../types';
 export class UpdateBedgeCommandHandler
   implements ICommandHandler<UpdateBedgeCommandImpl>
 {
+  constructor(private readonly firebaseConfigService: FirebaseConfigService) {}
   @oneup()
   async fb({ ...options }: any): Promise<any> {
     return options.return(options);
@@ -30,9 +36,26 @@ export class UpdateBedgeCommandHandler
           message: 'Bedge Not Exist',
         };
       }
+
+      if (command?.payload?.logo && isBedgeExistOrNot?.image) {
+        await this.firebaseConfigService.deleteFileByUrl(
+          isBedgeExistOrNot?.image,
+        );
+      }
+      let image = isBedgeExistOrNot?.image;
+      if (command?.payload?.logo) {
+        const newImage = await this.firebaseConfigService.uploadImage(
+          command?.payload?.logo,
+          'bedge-logo',
+        );
+
+        image = newImage;
+      }
+
       // update the user details
       const BedgeUpdated = await BedgeFB?.update(bedgeId, {
         bedgeName,
+        image,
       });
 
       if (!BedgeUpdated) {

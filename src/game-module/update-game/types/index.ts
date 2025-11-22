@@ -5,6 +5,7 @@ export type updateGameTypes = {
   logo?: Express.Multer.File;
   status: string;
   updatedAt: Date;
+  image?: string;
 };
 
 export type upateGameResponse = {

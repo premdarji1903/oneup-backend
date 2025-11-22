@@ -51,8 +51,18 @@ export class UpdateAddController {
     res: Response,
   ) {
     try {
+      if (image?.size > 1 * 1024 * 1024) {
+        // errors.push('Image size must be less than 1 MB');
+        return res.status(HttpStatus.CONFLICT).json({
+          status: HttpStatus.CONFLICT,
+          data: '',
+          errors: ['Image size must be less than 1 MB'],
+          message: `Image size must be less than 1 MB`,
+        });
+      }
       const response = await this.updateAddService.update({
         ...updateUpdateAddDto,
+        image,
       });
       return res.status(HttpStatus.CREATED).json(response);
     } catch (err) {

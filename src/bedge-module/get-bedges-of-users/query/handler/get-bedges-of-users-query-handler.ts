@@ -46,6 +46,7 @@ export class GetBedgesOfUsersQueryHandler
               bedgeId: getBedge?.id,
               bedgeName: getBedge?.bedgeName,
               isActive: data?.isActive,
+              image: getBedge?.image,
             };
           }
         }),

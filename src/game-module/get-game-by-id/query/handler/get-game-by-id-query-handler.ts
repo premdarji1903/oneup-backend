@@ -47,12 +47,13 @@ export class GetGameByIdQueryHandler
         };
       }
 
-      const { name, description, status } = gameData;
+      const { name, description, status, image = '' } = gameData;
       const finalResponse: gameDetails = {
         name,
         description,
         status,
         id,
+        image,
       };
       return {
         data: finalResponse,

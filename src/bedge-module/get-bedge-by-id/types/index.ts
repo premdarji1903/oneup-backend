@@ -11,4 +11,5 @@ export type getBedgeByIdResponse = {
 export type BedgeDetails = {
   id: string;
   bedgeName: string;
+  image: string;
 };

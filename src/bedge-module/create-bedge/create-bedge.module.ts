@@ -1,14 +1,18 @@
 import { DynamicModule, Module } from '@nestjs/common';
 import { CreateBedgeService } from './create-bedge.service';
 import { CreateBedgeController } from './create-bedge.controller';
-import { CommonModule, CommonService } from '@oneup/common';
+import {
+  CommonModule,
+  CommonService,
+  FirebaseConfigService,
+} from '@oneup/common';
 import { commandHandler } from './command/handler';
 import { CqrsModule } from '@nestjs/cqrs';
 
 @Module({
   imports: [CqrsModule],
   controllers: [CreateBedgeController],
-  providers: [CreateBedgeService, ...commandHandler],
+  providers: [CreateBedgeService, ...commandHandler, FirebaseConfigService],
 })
 export class RootCreateBedgeModule {}
 

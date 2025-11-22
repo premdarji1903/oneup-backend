@@ -73,6 +73,7 @@ export class BedgeListQueryHandler
           return {
             id: doc.id,
             bedgeName: data?.bedgeName,
+            image: data?.image,
           };
         });
 
@@ -91,6 +92,7 @@ export class BedgeListQueryHandler
           return {
             id: doc.id,
             bedgeName: data?.bedgeName,
+            image: data?.image,
           };
         })
         .filter((Bedge) =>
@@ -106,6 +108,7 @@ export class BedgeListQueryHandler
         .map((Bedge) => ({
           id: Bedge.id,
           bedgeName: Bedge?.bedgeName,
+          image: Bedge?.image,
         }));
 
       return {

@@ -44,6 +44,9 @@ export class UpdateGameController {
       const errors: string[] = [];
       // trim the values
 
+      if (logo && logo.size > 1 * 1024 * 1024) {
+        errors.push('Image size must be less than 1 MB');
+      }
       if (payload?.name) {
         payload.name = payload?.name?.trim();
       }
@@ -74,7 +77,7 @@ export class UpdateGameController {
       const checkGameCollection: firebaseFunctionsTypes = await this.fb({
         collectionName: collections.GAME,
       });
-      let isGameExistorNot = await checkGameCollection?.get(payload?.gameId);
+      const isGameExistorNot = await checkGameCollection?.get(payload?.gameId);
 
       if (isGameExistorNot?.empty) {
         return res.status(HttpStatus.CONFLICT).json({

@@ -3,12 +3,16 @@ import { DeleteBedgeService } from './delete-bedge.service';
 import { DeleteBedgeController } from './delete-bedge.controller';
 import { commandHandler } from './command/handler';
 import { CqrsModule } from '@nestjs/cqrs';
-import { CommonModule, CommonService } from '@oneup/common';
+import {
+  CommonModule,
+  CommonService,
+  FirebaseConfigService,
+} from '@oneup/common';
 
 @Module({
   imports: [CqrsModule],
   controllers: [DeleteBedgeController],
-  providers: [DeleteBedgeService, ...commandHandler],
+  providers: [DeleteBedgeService, ...commandHandler, FirebaseConfigService],
 })
 export class RootDeleteBedgeModule {}
 

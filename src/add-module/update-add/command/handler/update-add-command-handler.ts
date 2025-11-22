@@ -1,6 +1,11 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { HttpStatus, Logger } from '@nestjs/common';
-import { collections, firebaseFunctionsTypes, oneup } from '@oneup/common';
+import {
+  collections,
+  FirebaseConfigService,
+  firebaseFunctionsTypes,
+  oneup,
+} from '@oneup/common';
 import { UpdateAddCommandImpl } from '../impl';
 import { updateAddsResponse } from '../../types';
 
@@ -12,6 +17,7 @@ export class UpdateAddCommandHandler
   async fb({ ...options }: any): Promise<any> {
     return options.return(options);
   }
+  constructor(private readonly firebaseConfigService: FirebaseConfigService) {}
   async execute(command: UpdateAddCommandImpl): Promise<updateAddsResponse> {
     try {
       if (command?.payload?.id) {
@@ -31,6 +37,16 @@ export class UpdateAddCommandHandler
           };
         }
 
+        let oldImage = isAddExistOrNot?.image;
+
+        if (command?.payload?.image && oldImage) {
+          await this.firebaseConfigService.deleteFileByUrl(oldImage);
+
+          oldImage = await this.firebaseConfigService.uploadImage(
+            command?.payload?.image,
+            'ads',
+          );
+        }
         // check if Ad Deleted Or Not
 
         if (adName === '' && adDescription === '' && isActive === '') {
@@ -40,6 +56,7 @@ export class UpdateAddCommandHandler
         const AddUpdated = await AddFB?.update(id, {
           adName,
           adDescription,
+          image: oldImage,
           isActive: isActive?.trim() === 'false' ? false : true,
           updatedAt: new Date(),
         });
@@ -83,8 +100,13 @@ export class UpdateAddCommandHandler
 
         const isActive =
           command.payload.isActive?.trim() === 'false' ? false : true;
+        const image = await this.firebaseConfigService.uploadImage(
+          command?.payload?.image,
+          'ads',
+        );
         const addCreated = await AddFB?.create({
           ...command?.payload,
+          image,
           isActive,
           createdAt: new Date(),
           updatedAt: new Date(),

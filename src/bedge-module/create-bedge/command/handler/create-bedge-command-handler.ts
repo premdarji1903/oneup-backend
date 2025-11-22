@@ -1,5 +1,10 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
-import { collections, firebaseFunctionsTypes, oneup } from '@oneup/common';
+import {
+  collections,
+  FirebaseConfigService,
+  firebaseFunctionsTypes,
+  oneup,
+} from '@oneup/common';
 import { CreateBedgeCommandImpl } from '../impl';
 import { HttpStatus } from '@nestjs/common';
 
@@ -7,7 +12,7 @@ import { HttpStatus } from '@nestjs/common';
 export class CreateBedgeCommandhandler
   implements ICommandHandler<CreateBedgeCommandImpl>
 {
-  constructor() {}
+  constructor(private readonly firebaseConfigService: FirebaseConfigService) {}
 
   @oneup()
   async fb({ ...options }: any): Promise<any> {
@@ -37,9 +42,14 @@ export class CreateBedgeCommandhandler
         };
       }
 
+      const image = await this.firebaseConfigService.uploadImage(
+        payload?.logo,
+        'bedge-logo',
+      );
       const finalPayload = {
         bedgeName: payload?.bedgeName?.trimStart(),
         isDeleted: false,
+        image: image ?? '',
         createdAt: new Date(),
         updatedAt: new Date(),
       };

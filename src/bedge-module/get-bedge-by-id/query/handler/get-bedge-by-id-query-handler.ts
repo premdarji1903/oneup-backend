@@ -47,10 +47,11 @@ export class GetBedgeByIdQueryHandler
         };
       }
 
-      const { bedgeName } = BedgeData;
+      const { bedgeName, image = '' } = BedgeData;
       const finalResponse: BedgeDetails = {
         bedgeName,
         id,
+        image,
       };
       return {
         data: finalResponse,

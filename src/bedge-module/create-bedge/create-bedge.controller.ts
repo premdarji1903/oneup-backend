@@ -58,6 +58,17 @@ export class CreateBedgeController {
           message: 'Invalid Fields',
         });
       }
+
+      if (logo?.size > 1 * 1024 * 1024) {
+        // errors.push('Image size must be less than 1 MB');
+        return res.status(HttpStatus.CONFLICT).json({
+          status: HttpStatus.CONFLICT,
+          data: '',
+          errors: ['Logo size must be less than 1 MB'],
+          message: `Logo size must be less than 1 MB`,
+        });
+      }
+
       const response = await this.createBedgeService.createBedge({
         logo,
         ...createCreateBedgeDto,

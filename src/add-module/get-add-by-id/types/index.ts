@@ -13,4 +13,5 @@ export type AddDetails = {
   adName: string;
   adDescription: string;
   isActive: boolean;
+  image?: string;
 };

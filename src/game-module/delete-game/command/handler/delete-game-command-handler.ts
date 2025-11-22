@@ -1,6 +1,11 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { DeleteGameCommandImpl } from '../impl';
-import { collections, firebaseFunctionsTypes, oneup } from '@oneup/common';
+import {
+  collections,
+  FirebaseConfigService,
+  firebaseFunctionsTypes,
+  oneup,
+} from '@oneup/common';
 import { HttpStatus } from '@nestjs/common';
 import { DeleteGameResponse } from '../../types';
 
@@ -8,6 +13,7 @@ import { DeleteGameResponse } from '../../types';
 export class DeleteGameCommandHandler
   implements ICommandHandler<DeleteGameCommandImpl>
 {
+  constructor(private readonly firebaseConfigService: FirebaseConfigService) {}
   @oneup()
   async fb({ ...options }: any): Promise<any> {
     return options.return(options);
@@ -44,8 +50,11 @@ export class DeleteGameCommandHandler
           message: 'Game Already Deleted',
         };
       }
+
+      // remove image from game
+      await this.firebaseConfigService.deleteFileByUrl(getGameDetails?.image);
       // update the user details
-      const gameUpdated = await gameFB?.update(id, { isDeleted: true });
+      const gameUpdated = await gameFB?.delete(id);
 
       if (!gameUpdated) {
         return {

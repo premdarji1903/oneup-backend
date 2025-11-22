@@ -13,4 +13,5 @@ export type gameDetails = {
   name: string;
   status: string;
   description: string;
+  image: string;
 };

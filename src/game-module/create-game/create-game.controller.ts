@@ -49,6 +49,15 @@ export class CreateGameController {
     @Body(convertToDTO(CreateGameDto)) payload: CreateGameDto,
   ) {
     try {
+      if (logo?.size > 1 * 1024 * 1024) {
+        // errors.push('Image size must be less than 1 MB');
+        return res.status(HttpStatus.CONFLICT).json({
+          status: HttpStatus.CONFLICT,
+          data: '',
+          errors: ['Image size must be less than 1 MB'],
+          message: `Image size must be less than 1 MB`,
+        });
+      }
       const finalPayload = {
         ...payload,
         description: payload?.description?.trimStart(),

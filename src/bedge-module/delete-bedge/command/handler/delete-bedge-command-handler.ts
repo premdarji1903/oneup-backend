@@ -1,6 +1,11 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { DeleteBedgeCommandImpl } from '../impl';
-import { collections, firebaseFunctionsTypes, oneup } from '@oneup/common';
+import {
+  collections,
+  FirebaseConfigService,
+  firebaseFunctionsTypes,
+  oneup,
+} from '@oneup/common';
 import { HttpStatus } from '@nestjs/common';
 import { DeleteBedgeResponse } from '../../types';
 
@@ -8,6 +13,7 @@ import { DeleteBedgeResponse } from '../../types';
 export class DeleteBedgeCommandHandler
   implements ICommandHandler<DeleteBedgeCommandImpl>
 {
+  constructor(private readonly firebaseConfigService: FirebaseConfigService) {}
   @oneup()
   async fb({ ...options }: any): Promise<any> {
     return options.return(options);
@@ -45,9 +51,9 @@ export class DeleteBedgeCommandHandler
         };
       }
       // update the user details
-      const BedgeUpdated = await BedgeFB?.update(id, {
-        isDeleted: true,
-      });
+      await this.firebaseConfigService.deleteFileByUrl(getBedgeDetails?.image);
+
+      const BedgeUpdated = await BedgeFB?.delete(id);
 
       if (!BedgeUpdated) {
         return {
