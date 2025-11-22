@@ -26,4 +26,5 @@ type BedgeDetails = {
   bedgeId: string;
   bedgeName: string;
   isActive: boolean;
+  image?: string;
 };
