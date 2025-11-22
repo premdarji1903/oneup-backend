@@ -113,6 +113,7 @@ export class GetUserByIdQueryHandler
           bedgeName: '',
           bedgeId: '',
           isActive: false,
+          image: '',
         };
       }
       const bedge: firebaseFunctionsTypes = await this.fb({
@@ -130,6 +131,7 @@ export class GetUserByIdQueryHandler
         bedgeName: getBedgeData?.bedgeName,
         bedgeId: getUserBedgeDetails?.bedgeId,
         isActive: getUserBedgeDetails?.isActive,
+        image: getBedgeData?.image || '',
       };
     } catch (err) {
       Logger.error(
