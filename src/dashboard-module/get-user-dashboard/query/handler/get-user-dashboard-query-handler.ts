@@ -38,11 +38,13 @@ export class GetUserDashboardQueryHandler
         upcomingEvents: {
           data: upcomignEventDataResponse ?? [],
           count: upcomignEventDataResponse?.length || 0,
+          id: upcomignEventData,
         },
         adDetails: {
           id: adDetails?.id ?? '',
           adName: adDetails?.adName ?? '',
           adDescription: adDetails?.adDescription ?? '',
+          image: adDetails?.image,
           isActive: adDetails?.isActive ?? '',
         },
         registrationEvents: {
